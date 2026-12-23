@@ -12,6 +12,7 @@ import {
   hasAnalyticsConsent,
   loadGoogleAnalytics,
 } from "./utils/consent";
+import { useLanguage } from "./i18n/useLanguage";
 
 const buttonBase = {
   fontSize: "13px",
@@ -20,6 +21,8 @@ const buttonBase = {
 };
 
 const App = () => {
+  const { t } = useLanguage();
+
   // Returning visitors who already consented: load Analytics again.
   useEffect(() => {
     if (hasAnalyticsConsent()) loadGoogleAnalytics();
@@ -38,8 +41,8 @@ const App = () => {
 
       <CookieConsent
         location="bottom"
-        buttonText="Akzeptieren"
-        declineButtonText="Ablehnen"
+        buttonText={t("cookie.accept")}
+        declineButtonText={t("cookie.decline")}
         enableDeclineButton
         flipButtons
         cookieName={CONSENT_COOKIE}
@@ -49,13 +52,9 @@ const App = () => {
         expires={150}
         onAccept={loadGoogleAnalytics}
       >
-        Mit Ihrer Zustimmung verwenden wir Google Analytics, um zu verstehen,
-        wie unsere Website genutzt wird. Dabei werden Cookies gesetzt und Daten
-        (z. B. Ihre IP-Adresse) an Google übertragen, ggf. auch in die USA. Sie
-        können Ihre Entscheidung jederzeit über „Cookie-Einstellungen“ unten auf
-        der Seite ändern.{" "}
+        {t("cookie.text")}{" "}
         <Link to="/datenschutz" style={{ color: "#f5c518" }}>
-          Datenschutzerklärung
+          {t("cookie.privacy")}
         </Link>
       </CookieConsent>
     </>

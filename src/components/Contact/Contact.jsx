@@ -7,12 +7,14 @@ import {
   FaMapMarkerAlt,
 } from "react-icons/fa";
 import MapEmbed from "../MapEmbed/MapEmbed";
+import { useLanguage } from "../../i18n/useLanguage";
 
 const Contact = () => {
+  const { t } = useLanguage();
   return (
     <>
       <section className={styles.contactSection} id="contact">
-        <h2>Kontaktieren Sie uns</h2>
+        <h2>{t("contact.heading")}</h2>
 
         <div className={styles.grid}>
           <div className={styles.details}>

@@ -2,8 +2,11 @@ import React from "react";
 import { Carousel } from "react-responsive-carousel";
 import "react-responsive-carousel/lib/styles/carousel.min.css"; // Import carousel styles
 import styles from "./KegelAlleys.module.scss";
+import { useLanguage } from "../../i18n/useLanguage";
 
 const KegelAlleys = () => {
+  const { t } = useLanguage();
+
   return (
     <>
       <section className={styles.kegelSection} id="kegel-alleys">
@@ -11,29 +14,18 @@ const KegelAlleys = () => {
           <div className={styles.headingWithLogo}>
             <img
               src="/assets/logo/logo_dark.png"
-              alt="Goldenen Kegel Logo"
+              alt={t("alleys.logoAlt")}
               className={styles.logo}
             />
-            <h2>Wo Spaß und Genuss aufeinandertreffen</h2>
+            <h2>{t("alleys.heading")}</h2>
           </div>
-          <p>
-            Unser Name ist Programm: Im Goldenen Kegel erwarten dich nicht nur
-            erstklassige Getränke und eine entspannte Atmosphäre, sondern auch
-            zwei Kegelbahnen, die für Spiel und Spaß sorgen.
-          </p>
+          <p>{t("alleys.p1")}</p>
           <p className={styles.phone}>
-            📞 Jetzt reservieren: <a href="tel:0221 16943399">0221 16943399</a>
+            📞 {t("alleys.reserve")}{" "}
+            <a href="tel:0221 16943399">0221 16943399</a>
           </p>
-          <p>
-            Egal ob mit Freunden, Familie oder Kollegen - ein Abend auf der
-            Kegelbahn ist immer ein Volltreffer. Kombiniere das Kegeln mit einem
-            frisch gezapften Bier, einem unserer kreativen Cocktails oder einer
-            Runde Gin Tonics mit besonderen Botanicals.
-          </p>
-          <p>
-            Hier trifft Geselligkeit auf gute Unterhaltung - willkommen im
-            Goldenen Kegel!
-          </p>
+          <p>{t("alleys.p2")}</p>
+          <p>{t("alleys.p3")}</p>
         </div>
 
         <div className={styles.gallery}>
@@ -47,13 +39,13 @@ const KegelAlleys = () => {
             <div>
               <img
                 src="/assets/kegelalleys/image1.webp"
-                alt="Moderne Kegelbahn im Pub"
+                alt={t("alleys.alt1")}
               />
             </div>
             <div>
               <img
                 src="/assets/kegelalleys/apperol.webp"
-                alt="Gemütlicher Kegelbereich mit Bar"
+                alt={t("alleys.alt2")}
               />
             </div>
           </Carousel>

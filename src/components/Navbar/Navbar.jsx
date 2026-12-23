@@ -3,9 +3,11 @@ import styles from "./Navbar.module.scss";
 import { useTheme } from "../../hooks/useTheme";
 import { Link } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
+import { useLanguage } from "../../i18n/useLanguage";
 
 const Navbar = () => {
   const { theme } = useTheme();
+  const { t } = useLanguage();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => {
@@ -22,7 +24,7 @@ const Navbar = () => {
         <Link to="/">
           <img
             src="/assets/logo/gold_trans.png"
-            alt="Goldener Kegel Logo"
+            alt={t("nav.logoAlt")}
             className={styles.logoIcon}
           />
           <span className={styles.logoText}>Goldener Kegel</span>
@@ -34,7 +36,7 @@ const Navbar = () => {
         type="button"
         className={styles.hamburger}
         onClick={toggleMobileMenu}
-        aria-label={isMobileMenuOpen ? "Menü schließen" : "Menü öffnen"}
+        aria-label={isMobileMenuOpen ? t("nav.menuClose") : t("nav.menuOpen")}
         aria-expanded={isMobileMenuOpen}
       >
         {isMobileMenuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
@@ -53,16 +55,16 @@ const Navbar = () => {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          Startseite
+          {t("nav.home")}
         </Link>
         <a href="/#kegel-alleys" onClick={closeMenu}>
-          Jetzt buchen
+          {t("nav.book")}
         </a>
         <a href="/#gallery" onClick={closeMenu}>
-          Galerie
+          {t("nav.gallery")}
         </a>
         <a href="#contact" onClick={closeMenu}>
-          Kontakt
+          {t("nav.contact")}
         </a>
       </nav>
     </header>

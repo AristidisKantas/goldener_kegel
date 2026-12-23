@@ -2,55 +2,57 @@ import React, { useEffect, useState } from "react";
 import styles from "./Gallery.module.scss";
 import { Carousel } from "react-responsive-carousel";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
+import { useLanguage } from "../../i18n/useLanguage";
 
 const images = [
   {
     src: "/assets/gallery/img1.webp",
-    alt: "Leuchtschriftzug „Goldener Kegel“ an der Wand zwischen zwei Wandlampen",
+    alt: "gallery.alt1",
   },
   {
     src: "/assets/gallery/img2.webp",
-    alt: "Barkeeper am Zapfhahn, darüber hängende Gläser",
+    alt: "gallery.alt2",
   },
   {
     src: "/assets/gallery/img3.webp",
-    alt: "Sitzecke mit Neon-Schriftzug, grüner Bankerlampe und Schwarz-Weiß-Porträts",
+    alt: "gallery.alt3",
   },
   {
     src: "/assets/gallery/img4.webp",
-    alt: "Goldener-Kegel-Logo in Gold vor unscharfem Hintergrund",
+    alt: "gallery.alt4",
   },
   {
     src: "/assets/gallery/img5.webp",
-    alt: "Wand mit Aperol-Spritz-Leuchtschrift, Trompeten und goldenen Spiegeln",
+    alt: "gallery.alt5",
   },
   {
     src: "/assets/gallery/img6.webp",
-    alt: "Außenschild des Goldenen Kegels mit Hinweis auf zwei Bundeskegelbahnen",
+    alt: "gallery.alt6",
   },
   {
     src: "/assets/gallery/img7.webp",
-    alt: "Kegelbahn mit Holzbahn, grüner Kugel, Kegeln und Anzeigetafel",
+    alt: "gallery.alt7",
   },
   {
     src: "/assets/gallery/img8.webp",
-    alt: "Fußballübertragung auf einem großen Fernseher, darunter gerahmte Whisky- und Gin-Spiegel",
+    alt: "gallery.alt8",
   },
   {
     src: "/assets/gallery/img9.webp",
-    alt: "Gastraum mit blauer Wand, Schwarz-Weiß-Fotos, altem Radio und Sitzbänken",
+    alt: "gallery.alt9",
   },
   {
     src: "/assets/gallery/img10.webp",
-    alt: "Zwei Gäste stoßen an der Theke mit Kölsch an",
+    alt: "gallery.alt10",
   },
   {
     src: "/assets/gallery/img11.webp",
-    alt: "Gin-Flaschen auf einem Holzregal an der Bar",
+    alt: "gallery.alt11",
   },
 ];
 
 const Gallery = () => {
+  const { t } = useLanguage();
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -66,7 +68,7 @@ const Gallery = () => {
   return (
     <>
       <section className={styles.gallerySection} id="gallery">
-        <h2 className={styles.heading}>Unsere Galerie</h2>
+        <h2 className={styles.heading}>{t("gallery.heading")}</h2>
         {isMobile ? (
           <Carousel
           showThumbs={false}
@@ -77,7 +79,7 @@ const Gallery = () => {
           >
             {images.map((img, index) => (
               <div key={index}>
-                <img loading="lazy" src={img.src} alt={img.alt} />
+                <img loading="lazy" src={img.src} alt={t(img.alt)} />
               </div>
             ))}
           </Carousel>
@@ -85,7 +87,7 @@ const Gallery = () => {
           <div className={styles.gridGallery}>
             {images.map((img, index) => (
               <div key={index} className={styles.gridItem}>
-                <img loading="lazy" src={img.src} alt={img.alt} />
+                <img loading="lazy" src={img.src} alt={t(img.alt)} />
               </div>
             ))}
           </div>

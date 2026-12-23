@@ -48,3 +48,22 @@
     text-decoration: underline;
   }
 }
+
+.langButton {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: 1px solid var(--primary-color);
+  border-radius: 4px;
+  color: var(--primary-color);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  padding: 0.2rem 0.5rem;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--primary-color);
+    color: var(--secondary-color);
+  }
+}

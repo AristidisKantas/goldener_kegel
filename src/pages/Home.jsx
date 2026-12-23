@@ -5,16 +5,16 @@ import KegelAlleys from "../components/KegelAlleys/KegelAlleys";
 import Contact from "../components/Contact/Contact";
 import AlternatingSections from "../components/AlternatingSections/AlternatingSections";
 import Gallery from "../components/Gallery/Gallery";
+import { useLanguage } from "../i18n/useLanguage";
 
 const Home = () => {
+  const { t } = useLanguage();
+
   return (
     <>
       <Helmet>
-        <title>Goldener Kegel – Bar &amp; Kegelbahnen in Köln</title>
-        <meta
-          name="description"
-          content="Goldener Kegel in Köln: Bar mit zwei Kegelbahnen, frisch gezapftem Bier, Gin Tonics und saisonalen Cocktails. Jetzt reservieren unter 0221 16943399."
-        />
+        <title>{t("home.title")}</title>
+        <meta name="description" content={t("home.description")} />
       </Helmet>
       <Hero />
       <KegelAlleys />

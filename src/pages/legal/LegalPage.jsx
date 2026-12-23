@@ -1,8 +1,11 @@
 import React, { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import styles from "./LegalPage.module.scss";
+import { useLanguage } from "../../i18n/useLanguage";
 
 export const LegalPage = ({ title, children }) => {
+  const { lang } = useLanguage();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -13,7 +16,13 @@ export const LegalPage = ({ title, children }) => {
         <title>{`${title} – Goldener Kegel`}</title>
         <meta name="robots" content="noindex, follow" />
       </Helmet>
-      <main className={styles.page}>
+      <main className={styles.page} lang="de">
+        {lang === "en" && (
+          <p className={styles.langNote} lang="en">
+            Note: this legal page is only available in German. The German text is
+            the legally binding version.
+          </p>
+        )}
         <h1>{title}</h1>
         {children}
       </main>

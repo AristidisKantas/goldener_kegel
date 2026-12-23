@@ -1,23 +1,21 @@
 import React from "react";
 import styles from "./AlternatingSections.module.scss";
+import { useLanguage } from "../../i18n/useLanguage";
 
 const sections = [
   {
-    title: "Live-Fußball & Genuss",
-    text: "Live-Musik, die bewegt - Soul, Funk & Jazz-Abende Tauche ein in die Welt der Musik! Bei unseren Live-Events bringen talentierte Künstler die Bühne zum Leben. Von mitreißenden Soul-Klängen über groovige Funk-Beats bis hin zu entspannenden Jazz-Melodien - hier wird jeder Abend zu einem unvergesslichen Erlebnis.",
+    id: 1,
     image: "/assets/alternatingSections/image1.webp",
-    alt: "Fußballübertragung auf einem großen Fernseher in der Bar, daneben gerahmte Whisky- und Gin-Spiegel",
   },
   {
-    title: "Mitten im Geschehen!",
-    text: "Ergänzt wird das Erlebnis durch regelmäßige Live-Musik, die den Puls der Nacht einfängt. Ob nach Feierabend, zum Feiern oder einfach, um den Moment zu genießen - du bist hier genau richtig.",
+    id: 2,
     image: "/assets/alternatingSections/wide3.webp",
-    alt: "Gastraum mit Musik-Fotografien an der blauen Wand, Geige, altem Radio und Neon-Schriftzug",
   },
   // You can add more sections here
 ];
 
 const AlternatingSections = () => {
+  const { t } = useLanguage();
   return (
     <>
       <section className={styles.container}>
@@ -29,11 +27,11 @@ const AlternatingSections = () => {
             }`}
           >
             <div className={styles.imageWrapper}>
-              <img src={section.image} alt={section.alt} />
+              <img src={section.image} alt={t(`sections.${section.id}.alt`)} />
             </div>
             <div className={styles.textWrapper}>
-              <h2>{section.title}</h2>
-              <p>{section.text}</p>
+              <h2>{t(`sections.${section.id}.title`)}</h2>
+              <p>{t(`sections.${section.id}.text`)}</p>
             </div>
           </div>
         ))}
