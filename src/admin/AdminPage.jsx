@@ -11,6 +11,7 @@ import BookingEditor from "./BookingEditor";
 import MonthCalendar from "./MonthCalendar";
 import { isActive, monthGrid } from "./calendarUtils";
 import InstallHint from "./InstallHint";
+import RulesNote from "./RulesNote";
 
 const overlaps = (b, range) => b.startsAt < range.endsAt && b.endsAt > range.startsAt;
 const REFRESH_MS = 60_000;
@@ -302,7 +303,8 @@ const AdminPage = () => {
           {nextBooking ? (
             <button type="button" onClick={() => setEditing(nextBooking)}>
               {nextBooking.startsAt.slice(8, 10)}.{nextBooking.startsAt.slice(5, 7)}.{" "}
-              {nextBooking.startsAt.slice(11, 16)} · {nextBooking.name} · {t("admin.day.people", { n: nextBooking.partySize ?? "?" })} ·{" "}
+              {nextBooking.startsAt.slice(11, 16)} · {nextBooking.name} ·{" "}
+              {nextBooking.partySize ? `${t("admin.day.people", { n: nextBooking.partySize })} · ` : ""}
               {t("edit.laneN", { n: nextBooking.lanes.join("+") })}
             </button>
           ) : (
@@ -462,6 +464,8 @@ const AdminPage = () => {
             </div>
           </>
         )}
+
+        <RulesNote />
       </div>
 
       {editing && (

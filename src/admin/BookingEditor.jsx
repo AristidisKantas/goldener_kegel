@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import styles from "./Admin.module.scss";
 import { api } from "../api";
 import { useLanguage } from "../i18n/useLanguage";
+import { useFlags } from "../flags/useFlags";
+import { formatDateTime } from "../booking/format";
 import { SLOTS, addDays, formatPrice, slotRange } from "../../shared/booking-rules.js";
 
 const hhmm = (iso) => iso.slice(11, 16);
@@ -27,7 +29,9 @@ const FIELD_KEYS = {
 };
 
 const BookingEditor = ({ booking, draft, onClose, onSaved }) => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const { payment } = useFlags();
+  const holdDays = payment?.cashHoldDays ?? 5;
   const isNew = !booking;
   const initialStart = booking?.startsAt ?? draft?.startsAt ?? `${draft?.date}T${SLOTS[0].start}`;
   const initialEnd = booking?.endsAt ?? draft?.endsAt ?? slotRange(draft?.date, 0, 1)?.endsAt;
@@ -236,6 +240,34 @@ const BookingEditor = ({ booking, draft, onClose, onSaved }) => {
               {!isNew && <option value="expired">{t("admin.status.expired")}</option>}
             </select>
           </label>
+        )}
+
+        {!isBlock && form.status === "pending_payment" && (
+          <p className={styles.hint}>
+            {booking?.status === "pending_payment" && booking.holdExpiresAt ? (
+              <>
+                {t("edit.holdUntil", { date: formatDateTime(booking.holdExpiresAt, lang) })}{" "}
+                <button
+                  type="button"
+                  className={styles.linkBtn}
+                  disabled={busy}
+                  onClick={() =>
+                    run(() =>
+                      api(`/api/admin/bookings/${booking.id}`, {
+                        method: "PATCH",
+                        admin: true,
+                        body: { extendHold: true },
+                      })
+                    )
+                  }
+                >
+                  {t("edit.holdExtend", { days: holdDays })}
+                </button>
+              </>
+            ) : (
+              t("edit.holdInfo", { days: holdDays })
+            )}
+          </p>
         )}
 
         {booking && (

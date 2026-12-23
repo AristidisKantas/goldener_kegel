@@ -77,6 +77,9 @@ const adminBooking = (b) => ({
   createdAt: b.created_at,
 });
 
+// End of the deposit period for owner-made bookings: now + CASH_HOLD_DAYS
+const holdUntil = (cfg) => new Date(Date.now() + cfg.cashHoldDays * 24 * 3600 * 1000).toISOString();
+
 const rangeOk = (startsAt, endsAt) => {
   const ms = (x) => new Date(`${x}:00Z`).getTime();
   const hours = (ms(endsAt) - ms(startsAt)) / 3600000;
@@ -414,6 +417,9 @@ export function createApp(cfg, db) {
         depositCents: kind === "block" ? 0 : (v.depositCents ?? cfg.depositCents),
         paymentProvider: "admin",
         paymentStatus: depositPaid ? "paid" : "unpaid",
+        // No deposit within the hold period -> the reservation is released automatically
+        // (capped at the start time of the booking).
+        holdExpiresAt: status === "pending_payment" && kind === "booking" ? holdUntil(cfg) : null,
       });
       res.status(201).json({ booking: adminBooking(booking) });
     } catch (err) {
@@ -433,7 +439,12 @@ export function createApp(cfg, db) {
       if (!rangeOk(startsAt, endsAt)) {
         return res.status(422).json({ error: "validation", fields: { endsAt: "range" } });
       }
-      const booking = await updateBooking(db, req.params.id, check.value);
+      const patch = { ...check.value };
+      // Restart the deposit period when asked to, or when a booking goes back to "deposit pending"
+      if (req.body?.extendHold === true || (patch.status === "pending_payment" && before.status !== "pending_payment")) {
+        patch.holdExpiresAt = holdUntil(cfg);
+      }
+      const booking = await updateBooking(db, req.params.id, patch);
       if (!booking) return res.status(404).json({ error: "not_found" });
       if (before && before.status !== "confirmed" && booking.status === "confirmed" && booking.customer_email) {
         await notifyBookingConfirmed(cfg, booking);

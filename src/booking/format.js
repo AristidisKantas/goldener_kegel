@@ -16,3 +16,14 @@ export function formatRange({ startsAt, endsAt }) {
   if (end === "00:00" && endsAt.slice(0, 10) !== startsAt.slice(0, 10)) end = "24:00";
   return `${start}–${end}`;
 }
+
+// ISO timestamp -> "28.12., 16:00" in Cologne time
+export function formatDateTime(iso, lang) {
+  return new Date(iso).toLocaleString(lang === "en" ? "en-GB" : "de-DE", {
+    timeZone: "Europe/Berlin",
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}

@@ -221,6 +221,10 @@ export async function updateBooking(db, id, patch) {
       if ("needsAttention" in patch) fields.needs_attention = patch.needsAttention;
       if (paymentStatus === "paid" && current.payment_status !== "paid") fields.paid_at = new Date();
       if (status !== "pending_payment") fields.hold_expires_at = null;
+      else if (patch.holdExpiresAt) {
+        // new deposit period, but never later than the start of the booking
+        fields.hold_expires_at = patch.holdExpiresAt;
+      }
 
       const cols = Object.keys(fields);
       const sets = cols.map((c, i) => {
@@ -231,6 +235,14 @@ export async function updateBooking(db, id, patch) {
         id,
         ...cols.map((c) => fields[c]),
       ]);
+      if (status === "pending_payment" && patch.holdExpiresAt) {
+        await q(
+          `UPDATE bookings
+              SET hold_expires_at = LEAST(hold_expires_at, (starts_at AT TIME ZONE 'Europe/Berlin'))
+            WHERE id = $1`,
+          [id]
+        );
+      }
 
       // Rebuild the lane rows (lane set may have changed) with the new times and activity.
       let lanes = patch.lanes;

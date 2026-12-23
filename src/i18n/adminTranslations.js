@@ -115,6 +115,22 @@ export default {
     "edit.source": "Quelle: {source} · Zahlung: {provider} · angelegt {created}",
     "edit.source.customer": "Online-Buchung",
     "edit.source.admin": "Admin",
+    "edit.holdInfo": "Ohne Anzahlung wird die Reservierung nach {days} Tagen automatisch freigegeben.",
+    "edit.holdUntil": "Wird automatisch freigegeben, wenn die Anzahlung nicht bis {date} eingeht.",
+    "edit.holdExtend": "Frist neu starten ({days} Tage)",
+
+    "admin.notes.title": "Hinweise zu Buchungen",
+    "admin.notes.slots":
+      "Gebucht wird in 2-Stunden-Slots (16–18, 18–20, 20–22, 22–24 Uhr), höchstens {n} Slots hintereinander. Im letzten Slot kann spontan verlängert werden.",
+    "admin.notes.weekend": "Freitag & Samstag: mindestens {n} Personen.",
+    "admin.notes.deposit":
+      "Anzahlung: {amount} pro Reservierung. „Bestätigt“ heißt: Die Anzahlung ist eingegangen. „Anzahlung offen“ heißt: noch nicht.",
+    "admin.notes.release":
+      "Geht die Anzahlung nicht innerhalb von {days} Tagen ein (spätestens zum Beginn der Reservierung), wird die Reservierung automatisch freigegeben (Status „Abgelaufen“) und die Bahn ist wieder frei. In der Buchung lässt sich die Frist neu starten.",
+    "admin.notes.cancel":
+      "Stornieren gibt die Bahn sofort frei. Rückerstattungen veranlasst du selbst.",
+    "admin.notes.prices":
+      "Preise vor Ort: {rate} pro Bahn und Stunde, Mindestverzehr {min} pro Bahn und 2 Stunden.",
     "edit.save": "Speichern",
     "edit.markPaid": "Anzahlung erhalten & bestätigen",
     "edit.cancel": "Stornieren",
@@ -242,6 +258,22 @@ export default {
     "edit.source": "Source: {source} · Payment: {provider} · created {created}",
     "edit.source.customer": "Online booking",
     "edit.source.admin": "Admin",
+    "edit.holdInfo": "Without a deposit the reservation is released automatically after {days} days.",
+    "edit.holdUntil": "Released automatically if the deposit has not arrived by {date}.",
+    "edit.holdExtend": "Restart period ({days} days)",
+
+    "admin.notes.title": "Booking rules",
+    "admin.notes.slots":
+      "Alleys are booked in 2-hour slots (16–18, 18–20, 20–22, 22–24), at most {n} slots in a row. The last slot can be extended on the spot.",
+    "admin.notes.weekend": "Friday & Saturday: at least {n} guests.",
+    "admin.notes.deposit":
+      "Deposit: {amount} per reservation. “Confirmed” means the deposit has been received. “Deposit pending” means it has not.",
+    "admin.notes.release":
+      "If the deposit does not arrive within {days} days (at the latest when the reservation starts), the reservation is released automatically (status “Expired”) and the alley is free again. The period can be restarted in the booking.",
+    "admin.notes.cancel":
+      "Cancelling frees the alley immediately. Refunds you have to arrange yourself.",
+    "admin.notes.prices":
+      "Prices on site: {rate} per alley and hour, minimum spend {min} per alley and 2 hours.",
     "edit.save": "Save",
     "edit.markPaid": "Deposit received & confirm",
     "edit.cancel": "Cancel booking",

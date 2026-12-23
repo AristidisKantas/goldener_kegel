@@ -656,6 +656,52 @@ $field: 44px; // height of form fields
   }
 }
 
+/* ---------- quiet hints ---------- */
+
+.hint {
+  margin: -0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.linkBtn {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--cream);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.notes {
+  margin-top: 2rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "ⓘ ";
+    }
+  }
+
+  ul {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+    padding-left: 1.1rem;
+  }
+}
+
 /* ---------- install hint ---------- */
 
 .install {

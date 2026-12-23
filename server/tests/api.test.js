@@ -271,6 +271,38 @@ test("status and deposit never contradict each other (confirmed <=> deposit rece
   assert.deepEqual([b.status, b.paymentStatus], ["cancelled", "paid"]);
 });
 
+test("owner-made bookings without deposit get a deposit period and are released after it", async () => {
+  const admin = await adminLogin(s.base);
+  const date = addDays(nextMonday(), 42);
+  const make = async (hour, status) => {
+    const r = await admin.send("POST", "/api/admin/bookings", {
+      startsAt: `${date}T${hour}:00`, endsAt: `${date}T${String(Number(hour) + 2).padStart(2, "0")}:00`,
+      lanes: [2], name: "Frist", status,
+    });
+    assert.equal(r.status, 201);
+    return (await r.json()).booking;
+  };
+  const days = (iso) => (new Date(iso) - Date.now()) / 86400000;
+
+  const pending = await make("16", "pending_payment");
+  assert.ok(pending.holdExpiresAt, "pending booking has a deposit deadline");
+  assert.ok(days(pending.holdExpiresAt) > 4.9 && days(pending.holdExpiresAt) < 5.1);
+  const confirmed = await make("18", "confirmed");
+  assert.equal(confirmed.holdExpiresAt, null);
+
+  // confirming removes the deadline, going back to "deposit pending" starts a new one
+  let b = (await (await admin.send("PATCH", `/api/admin/bookings/${pending.id}`, { status: "confirmed" })).json()).booking;
+  assert.equal(b.holdExpiresAt, null);
+  b = (await (await admin.send("PATCH", `/api/admin/bookings/${pending.id}`, { status: "pending_payment" })).json()).booking;
+  assert.ok(b.holdExpiresAt);
+
+  // the owner can restart the period
+  const before = new Date(b.holdExpiresAt).getTime();
+  await new Promise((r) => setTimeout(r, 20));
+  b = (await (await admin.send("PATCH", `/api/admin/bookings/${pending.id}`, { extendHold: true })).json()).booking;
+  assert.ok(new Date(b.holdExpiresAt).getTime() > before);
+});
+
 test("stripe webhook: signature required, payment confirms the booking, retries are harmless", async () => {
   const st = await startServer({
     PAYMENT_PROVIDER: "stripe",

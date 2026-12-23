@@ -60,4 +60,14 @@ export const MIGRATIONS = [
        WHERE kind = 'booking' AND status = 'confirmed' AND payment_status = 'unpaid';
     `,
   },
+  {
+    version: 3,
+    // Owner-made bookings that wait for a deposit now also get a deposit period (5 days from
+    // now for the ones that already exist), capped at the start of the booking.
+    sql: `
+      UPDATE bookings
+         SET hold_expires_at = LEAST(now() + interval '5 days', (starts_at AT TIME ZONE 'Europe/Berlin'))
+       WHERE kind = 'booking' AND status = 'pending_payment' AND hold_expires_at IS NULL;
+    `,
+  },
 ];
