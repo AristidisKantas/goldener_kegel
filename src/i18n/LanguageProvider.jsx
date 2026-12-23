@@ -32,7 +32,11 @@ export const LanguageProvider = ({ children }) => {
   );
 
   const value = useMemo(() => {
-    const t = (key) => translations[lang][key] ?? translations.de[key] ?? key;
+    const t = (key, vars) => {
+      const text = translations[lang][key] ?? translations.de[key] ?? key;
+      if (!vars) return text;
+      return text.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? String(vars[name]) : m));
+    };
     return { lang, t, toggleLang };
   }, [lang, toggleLang]);
 

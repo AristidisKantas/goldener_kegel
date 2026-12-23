@@ -6,6 +6,9 @@ import TopBar from "./components/TopBar/TopBar";
 import Footer from "./components/Footer/Footer";
 import Impressum from "./pages/legal/Impressum";
 import Datenschutz from "./pages/legal/Datenschutz";
+import BookingPage from "./booking/BookingPage";
+import BookingDone from "./booking/BookingDone";
+import AdminPage from "./admin/AdminPage";
 import CookieConsent from "react-cookie-consent";
 import {
   CONSENT_COOKIE,
@@ -40,6 +43,10 @@ const App = () => {
         <Route path="/" element={<Home />} />
         <Route path="/impressum" element={<Impressum />} />
         <Route path="/datenschutz" element={<Datenschutz />} />
+        {/* Always registered; each page shows "not available" unless its feature flag is on */}
+        <Route path="/buchen" element={<BookingPage />} />
+        <Route path="/buchen/danke" element={<BookingDone />} />
+        <Route path="/admin" element={<AdminPage />} />
       </Routes>
       <Footer />
 

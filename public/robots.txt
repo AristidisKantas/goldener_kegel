@@ -1,3 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /buchen/danke
 Sitemap: https://goldener-kegel.com/sitemap.xml

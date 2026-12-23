@@ -30,4 +30,9 @@ export default [
       ],
     },
   },
+  {
+    // Node.js code: the booking server, its tests and the shared rules
+    files: ['server/**/*.js', 'shared/**/*.js', 'vite.config.js'],
+    languageOptions: { globals: { ...globals.node } },
+  },
 ]

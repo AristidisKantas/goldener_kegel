@@ -1,6 +1,8 @@
+import booking from "./bookingTranslations.js";
+
 // All visible texts of the site, German (default) and English.
 // Legal pages (Impressum, Datenschutz) stay German only: the German text is the legally binding one.
-const translations = {
+const base = {
   de: {
     "lang.buttonText": "EN",
     "lang.switchLabel": "Switch to English",
@@ -240,6 +242,11 @@ const translations = {
     "cookie.accept": "Accept",
     "cookie.decline": "Decline",
   },
+};
+
+const translations = {
+  de: { ...base.de, ...booking.de },
+  en: { ...base.en, ...booking.en },
 };
 
 export default translations;
