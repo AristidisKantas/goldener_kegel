@@ -6,7 +6,7 @@ import { FiMenu, FiX } from "react-icons/fi";
 import { useLanguage } from "../../i18n/useLanguage";
 
 const Navbar = () => {
-  const { theme } = useTheme();
+  useTheme(); // applies the data-theme attribute to <html>
   const { t } = useLanguage();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
