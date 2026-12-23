@@ -7,7 +7,7 @@ einschaltest: Datenbank, Feature Flags, Zahlungen.
 
 | Teil | Beschreibung |
 |---|---|
-| `/admin` | Verwaltung für den Inhaber: Tagesansicht mit Bahn 1 + Bahn 2, Liste aller Buchungen, neue Buchung, Bahn sperren, verschieben/verlängern, „Anzahlung erhalten“, stornieren, löschen. Nur auf Deutsch. |
+| `/admin` | Verwaltung für den Inhaber (Deutsch/Englisch umschaltbar, als App aufs Handy installierbar): Kennzahlen, Monatskalender, Tagesansicht mit Bahn 1 + Bahn 2, Liste aller Buchungen mit Suche, **CSV-Export aller Buchungen**, neue Buchung, Bahn sperren, verschieben/verlängern, „Anzahlung erhalten“, stornieren, löschen. |
 | `/buchen` | Reservierung für Kunden (DE/EN): Datum → 2-Stunden-Slot (optional 2 Slots = 4 h) → Bahn 1 / Bahn 2 / beide → Kontaktdaten → Anzahlung. |
 | `/buchen/danke` | Bestätigungsseite (prüft den Zahlungsstatus). |
 | `server/` | Node/Express-Server: liefert die Website aus **und** die API (`/api/...`). |
@@ -28,7 +28,7 @@ auch wenn zwei Kunden im selben Moment buchen (automatisch getestet).
 
 1. **90 € gelten pro Reservierung**, nicht pro Bahn (auch wenn beide Bahnen gebucht werden). Änderbar mit `DEPOSIT_CENTS`.
 2. **Maximal 30 Kegler** pro Reservierung (`MAX_PARTY_SIZE` in `shared/booking-rules.js`).
-3. Nicht bezahlte Online-Reservierungen werden nach **30 Minuten** freigegeben (`HOLD_MINUTES`), Barzahlung nach **5 Tagen** (`CASH_HOLD_DAYS`).
+3. Nicht bezahlte Online-Reservierungen werden nach **30 Minuten** freigegeben (`HOLD_MINUTES`), Barzahlung – und **alle vom Inhaber im Admin angelegten Buchungen ohne Anzahlung** – nach **5 Tagen** (`CASH_HOLD_DAYS`, spätestens zum Beginn der Buchung). Der Inhaber kann die Frist in der Buchung mit „Frist neu starten“ verlängern.
 4. Kunden können bis **120 Tage** im Voraus und frühestens **2 Stunden** vorher buchen.
 5. Rückerstattungen macht der Inhaber **manuell** im Stripe-Dashboard (nicht automatisch).
 
@@ -49,7 +49,7 @@ Typische Phasen:
 | Phase | `ONLINE_BOOKING` | `ADMIN_…` | `CUSTOMER_…` | Ergebnis |
 |---|---|---|---|---|
 | 0 – heute | false | false | false | unverändert |
-| 1 – nur Inhaber | **true** | **true** | false | Inhaber nutzt `/admin` (Telefon-Reservierungen eintragen). Kunden sehen nichts Neues. |
+| 1 – nur Inhaber (**aktueller Plan**) | **true** | **true** | false | Inhaber nutzt `/admin` (Telefon-Reservierungen eintragen). Kunden sehen nichts Neues. |
 | 2 – öffentlich | true | true | **true** | Buttons „Online reservieren“ erscheinen auf der Website. |
 
 Ein Flag ändern: Variable in Railway setzen → Railway deployt automatisch neu (ca. 1 Minute).
@@ -70,7 +70,7 @@ aus und die Website läuft normal weiter; der Grund steht in den Deploy-Logs (`[
    - `ADMIN_PASSWORD` (mind. 12 Zeichen) und `SESSION_SECRET` (mind. 32 zufällige Zeichen).
      Zufallswert erzeugen: `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`
 5. Deployen. In den Logs muss stehen:
-   `[db] applied migration 1` (nur beim ersten Mal) und
+   `[db] applied migration N` (nur wenn es neue Migrationen gibt) und
    `[server] listening ... flags: online_booking=true admin=true customer=false ...`.
 6. `https://goldener-kegel.com/api/health` muss `{"ok":true}` liefern.
 
@@ -86,9 +86,10 @@ Die Tabellen legt der Server beim Start selbst an (Migrationen in `server/schema
 
 ### Variante A – `cash` (Standard, entspricht den jetzigen Bedingungen)
 
-Der Kunde reserviert online, die Reservierung steht als **„Anzahlung offen“**. Er zahlt 90 € in bar
+Die Reservierung (online oder vom Inhaber im Admin angelegt) steht als **„Anzahlung offen“**. Der Gast zahlt 90 € in bar
 im Goldenen Kegel (ab 16:00 Uhr, innerhalb von 5 Tagen). Der Inhaber klickt im Admin auf
-**„Anzahlung erhalten & bestätigen“**. Kommt keine Zahlung, wird die Bahn nach Ablauf wieder frei.
+**„Anzahlung erhalten & bestätigen“** (oder wählt den Status „Bestätigt – Anzahlung erhalten“). **„Bestätigt“ bedeutet immer: Anzahlung ist eingegangen.**
+Kommt keine Zahlung, wird die Buchung nach Ablauf der Frist automatisch freigegeben (Status „Abgelaufen“) und die Bahn ist wieder frei.
 Keine Zahlungsfirma nötig.
 
 ### Variante B – `stripe` (Online-Zahlung)
@@ -114,7 +115,7 @@ Einrichtung:
    (30 Minuten) wäre dann schon abgelaufen.
 6. Test: auf der Website eine Reservierung machen und mit der Testkarte `4242 4242 4242 4242`
    (beliebiges zukünftiges Datum, beliebige CVC) bezahlen. Die Reservierung muss im Admin als
-   „Bestätigt · bezahlt“ erscheinen.
+   „Bestätigt“ (Anzahlung erhalten) erscheinen.
 7. **Live schalten:** im Stripe-Dashboard auf *Live* wechseln, dort neuen Secret key **und** einen neuen
    Webhook-Endpoint anlegen (der Live-Webhook hat ein *anderes* `whsec_...`), beide Railway-Variablen
    ersetzen. Danach einmal selbst eine echte (kleine) Zahlung testen und im Stripe-Dashboard erstatten.
@@ -182,6 +183,12 @@ Admin-Login/CSRF, Stripe-Webhook-Signatur und Wiederholungen, Feature-Flag-Kombi
 - **iPhone/iPad (Safari):** `/admin` öffnen → „Teilen“ → „Zum Home-Bildschirm“.
 
 Die App lädt Buchungen immer live vom Server (kein Offline-Betrieb, keine Daten im Cache). Ohne Verbindung erscheint nur eine Hinweisseite. Die Anmeldung gilt 12 Stunden. Sprache: Knopf DE/EN oben rechts.
+
+## 8c. Status „Bestätigt“ / „Anzahlung offen“ und CSV-Export
+
+- **Bestätigt = Anzahlung erhalten. Anzahlung offen = noch nicht.** Beides gleichzeitig gibt es nicht; der Server erzwingt das.
+- Eine stornierte Buchung, die schon bezahlt war, bleibt als „bezahlt“ sichtbar (Rückerstattung fällig).
+- Admin → Reiter **Liste** → **„CSV exportieren“** lädt *alle* Buchungen (auch vergangene/stornierte) als Datei für Excel herunter.
 
 ## 9. Was noch nicht getestet ist
 

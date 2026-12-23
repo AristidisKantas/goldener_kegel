@@ -12,6 +12,7 @@ npm test           # tests for the booking rules and API
 npm run lint
 ```
 
+- **AI agents / new contributors: start with [AGENTS.md](AGENTS.md)**, then [docs/PROJECT-NOTES.md](docs/PROJECT-NOTES.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/OPERATIONS.md](docs/OPERATIONS.md).
 - Online reservations (feature flags `online_booking`, `admin_online_booking`, `customer_online_booking`),
   database, payments: see [docs/ONLINE-BOOKING.md](docs/ONLINE-BOOKING.md). All flags are **off by default**.
 - Environment variables: see [.env.example](.env.example).
