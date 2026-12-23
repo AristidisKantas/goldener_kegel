@@ -194,7 +194,6 @@ const AdminPage = () => {
         {b.kind !== "block" && (
           <span className={styles.badges}>
             <em className={b.status === "confirmed" ? styles.ok : styles.warn}>{statusLabel(b)}</em>
-            {b.paymentStatus === "paid" && <em className={styles.ok}>{t("admin.paid")}</em>}
             {b.needsAttention && <em className={styles.alert}>{t("admin.attentionBadge")}</em>}
           </span>
         )}

@@ -181,17 +181,29 @@ export async function updateBooking(db, id, patch) {
   try {
     return await db.tx(async (q) => {
       const [current] = await q(
-        `SELECT id, status, ${TS("starts_at")} AS starts_at, ${TS("ends_at")} AS ends_at,
+        `SELECT id, kind, status, ${TS("starts_at")} AS starts_at, ${TS("ends_at")} AS ends_at,
                 payment_status
            FROM bookings WHERE id = $1 FOR UPDATE`,
         [id]
       );
       if (!current) return null;
 
-      const status = patch.status ?? current.status;
+      let status = patch.status ?? current.status;
       const startsAt = patch.startsAt ?? current.starts_at;
       const endsAt = patch.endsAt ?? current.ends_at;
-      const paymentStatus = patch.paymentStatus ?? current.payment_status;
+      let paymentStatus = patch.paymentStatus ?? current.payment_status;
+
+      // A booking can never be "deposit pending" and "paid" at the same time:
+      // confirmed <=> deposit received, pending_payment <=> deposit not received.
+      // (cancelled/expired keep their payment state: paid + cancelled = refund due.)
+      if (current.kind === "booking") {
+        if (patch.status === "confirmed") paymentStatus = "paid";
+        else if (patch.status === "pending_payment") paymentStatus = "unpaid";
+        else if (patch.status === undefined && patch.paymentStatus) {
+          if (patch.paymentStatus === "paid" && current.status === "pending_payment") status = "confirmed";
+          if (patch.paymentStatus === "unpaid" && current.status === "confirmed") status = "pending_payment";
+        }
+      }
 
       const fields = {
         status,

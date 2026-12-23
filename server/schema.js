@@ -50,4 +50,14 @@ export const MIGRATIONS = [
       CREATE INDEX booking_lanes_starts_at_idx ON booking_lanes (starts_at);
     `,
   },
+  {
+    version: 2,
+    // Make existing rows consistent: confirmed <=> deposit received, pending_payment <=> not received.
+    sql: `
+      UPDATE bookings SET status = 'confirmed'
+       WHERE kind = 'booking' AND status = 'pending_payment' AND payment_status = 'paid';
+      UPDATE bookings SET status = 'pending_payment'
+       WHERE kind = 'booking' AND status = 'confirmed' AND payment_status = 'unpaid';
+    `,
+  },
 ];

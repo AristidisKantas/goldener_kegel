@@ -44,8 +44,7 @@ const BookingEditor = ({ booking, draft, onClose, onSaved }) => {
     partySize: booking?.partySize ?? "",
     notes: booking?.notes ?? "",
     adminNote: booking?.adminNote ?? "",
-    status: booking?.status ?? "confirmed",
-    depositPaid: booking ? booking.paymentStatus === "paid" : false,
+    status: booking?.status ?? (draft?.kind === "block" ? "confirmed" : "pending_payment"),
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -104,13 +103,13 @@ const BookingEditor = ({ booking, draft, onClose, onSaved }) => {
         await api("/api/admin/bookings", {
           method: "POST",
           admin: true,
-          body: { ...payload(), depositPaid: form.depositPaid },
+          body: payload(),
         });
       } else {
         await api(`/api/admin/bookings/${booking.id}`, {
           method: "PATCH",
           admin: true,
-          body: { ...payload(), paymentStatus: form.depositPaid ? "paid" : "unpaid" },
+          body: payload(),
         });
       }
     });
@@ -226,25 +225,17 @@ const BookingEditor = ({ booking, draft, onClose, onSaved }) => {
         </label>
 
         {!isBlock && (
-          <div className={styles.row2}>
-            <label>
-              <span>{t("edit.status")}</span>
-              <select value={form.status} onChange={set("status")}>
-                <option value="pending_payment">{t("admin.status.pending_payment")}</option>
-                <option value="confirmed">{t("admin.status.confirmed")}</option>
-                {!isNew && <option value="cancelled">{t("admin.status.cancelled")}</option>}
-                {!isNew && <option value="expired">{t("admin.status.expired")}</option>}
-              </select>
-            </label>
-            <label className={`${styles.inline} ${styles.paid}`}>
-              <input
-                type="checkbox"
-                checked={form.depositPaid}
-                onChange={(e) => setForm((f) => ({ ...f, depositPaid: e.target.checked }))}
-              />
-              {t("edit.depositReceived", { amount: formatPrice(booking?.depositCents ?? 9000) })}
-            </label>
-          </div>
+          <label>
+            <span>{t("edit.status")}</span>
+            <select value={form.status} onChange={set("status")}>
+              <option value="pending_payment">{t("admin.status.pending_payment")}</option>
+              <option value="confirmed">
+                {t("edit.status.confirmedPaid", { amount: formatPrice(booking?.depositCents ?? 9000) })}
+              </option>
+              {!isNew && <option value="cancelled">{t("admin.status.cancelled")}</option>}
+              {!isNew && <option value="expired">{t("admin.status.expired")}</option>}
+            </select>
+          </label>
         )}
 
         {booking && (

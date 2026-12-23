@@ -232,6 +232,45 @@ test("admin can create, move, mark paid, cancel and delete", async () => {
   assert.equal((await admin.send("PATCH", `/api/admin/bookings/not-a-uuid`, { notes: "x" })).status, 404);
 });
 
+test("status and deposit never contradict each other (confirmed <=> deposit received)", async () => {
+  const admin = await adminLogin(s.base);
+  const date = addDays(nextMonday(), 35);
+  const create = async (hour, extra) => {
+    const r = await admin.send("POST", "/api/admin/bookings", {
+      startsAt: `${date}T${hour}:00`, endsAt: `${date}T${String(Number(hour) + 2).padStart(2, "0")}:00`,
+      lanes: [1], name: "Konsistenz", ...extra,
+    });
+    assert.equal(r.status, 201);
+    return (await r.json()).booking;
+  };
+
+  // created as pending -> unpaid; created as confirmed -> paid; no status given -> pending/unpaid
+  const pending = await create("16", { status: "pending_payment" });
+  assert.deepEqual([pending.status, pending.paymentStatus], ["pending_payment", "unpaid"]);
+  const confirmed = await create("18", { status: "confirmed" });
+  assert.deepEqual([confirmed.status, confirmed.paymentStatus], ["confirmed", "paid"]);
+  const dflt = await create("20", {});
+  assert.deepEqual([dflt.status, dflt.paymentStatus], ["pending_payment", "unpaid"]);
+
+  const patch = async (id, body) => (await (await admin.send("PATCH", `/api/admin/bookings/${id}`, body)).json()).booking;
+  // changing the status moves the payment state with it
+  let b = await patch(pending.id, { status: "confirmed" });
+  assert.deepEqual([b.status, b.paymentStatus], ["confirmed", "paid"]);
+  b = await patch(pending.id, { status: "pending_payment" });
+  assert.deepEqual([b.status, b.paymentStatus], ["pending_payment", "unpaid"]);
+  // changing only the payment state moves the status with it
+  b = await patch(pending.id, { paymentStatus: "paid" });
+  assert.deepEqual([b.status, b.paymentStatus], ["confirmed", "paid"]);
+  b = await patch(pending.id, { paymentStatus: "unpaid" });
+  assert.deepEqual([b.status, b.paymentStatus], ["pending_payment", "unpaid"]);
+  // contradictory input is resolved in favour of the status
+  b = await patch(pending.id, { status: "pending_payment", paymentStatus: "paid" });
+  assert.deepEqual([b.status, b.paymentStatus], ["pending_payment", "unpaid"]);
+  // a cancelled booking that was paid stays "paid" (refund due), it is not silently changed
+  b = await patch(confirmed.id, { status: "cancelled" });
+  assert.deepEqual([b.status, b.paymentStatus], ["cancelled", "paid"]);
+});
+
 test("stripe webhook: signature required, payment confirms the booking, retries are harmless", async () => {
   const st = await startServer({
     PAYMENT_PROVIDER: "stripe",

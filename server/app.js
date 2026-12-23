@@ -392,11 +392,14 @@ export function createApp(cfg, db) {
     if (kind === "booking" && !v.name) {
       return res.status(422).json({ error: "validation", fields: { name: "required" } });
     }
-    const depositPaid = req.body.depositPaid === true;
+    // Blocks are always "confirmed" without a deposit. A booking is either
+    // "pending_payment" (deposit not received) or "confirmed" (deposit received) - never both.
+    const status = kind === "block" || v.status === "confirmed" ? "confirmed" : "pending_payment";
+    const depositPaid = kind === "booking" && status === "confirmed";
     try {
       const booking = await createBooking(db, {
         kind,
-        status: v.status === "pending_payment" ? "pending_payment" : "confirmed",
+        status,
         source: "admin",
         lang: req.body.lang === "en" ? "en" : "de",
         name: v.name ?? (kind === "block" ? "Gesperrt" : null),

@@ -56,7 +56,6 @@ export default {
     "admin.status.confirmed": "Bestätigt",
     "admin.status.cancelled": "Storniert",
     "admin.status.expired": "Abgelaufen",
-    "admin.paid": "bezahlt",
     "admin.attentionBadge": "Achtung",
     "admin.depositOpen": "offen",
 
@@ -112,7 +111,7 @@ export default {
     "edit.customerNote": "Hinweis des Kunden",
     "edit.adminNote": "Interne Notiz",
     "edit.status": "Status",
-    "edit.depositReceived": "Anzahlung erhalten ({amount})",
+    "edit.status.confirmedPaid": "Bestätigt – Anzahlung erhalten ({amount})",
     "edit.source": "Quelle: {source} · Zahlung: {provider} · angelegt {created}",
     "edit.source.customer": "Online-Buchung",
     "edit.source.admin": "Admin",
@@ -185,7 +184,6 @@ export default {
     "admin.status.confirmed": "Confirmed",
     "admin.status.cancelled": "Cancelled",
     "admin.status.expired": "Expired",
-    "admin.paid": "paid",
     "admin.attentionBadge": "Attention",
     "admin.depositOpen": "pending",
 
@@ -240,7 +238,7 @@ export default {
     "edit.customerNote": "Customer's note",
     "edit.adminNote": "Internal note",
     "edit.status": "Status",
-    "edit.depositReceived": "Deposit received ({amount})",
+    "edit.status.confirmedPaid": "Confirmed – deposit received ({amount})",
     "edit.source": "Source: {source} · Payment: {provider} · created {created}",
     "edit.source.customer": "Online booking",
     "edit.source.admin": "Admin",
