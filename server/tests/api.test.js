@@ -303,6 +303,35 @@ test("owner-made bookings without deposit get a deposit period and are released 
   assert.ok(new Date(b.holdExpiresAt).getTime() > before);
 });
 
+test("owner can export all bookings as CSV (login required, Excel-safe)", async () => {
+  const anon = await fetch(`${s.base}/api/admin/bookings/export.csv`);
+  assert.equal(anon.status, 401);
+
+  const admin = await adminLogin(s.base);
+  const date = addDays(nextMonday(), 49);
+  const r = await admin.send("POST", "/api/admin/bookings", {
+    startsAt: `${date}T16:00`, endsAt: `${date}T18:00`, lanes: [1, 2],
+    name: '=HYPERLINK("http://x")', phone: "0171; 5", notes: 'sagte "ja"', status: "confirmed", partySize: 9,
+  });
+  assert.equal(r.status, 201);
+
+  const res = await admin.get("/api/admin/bookings/export.csv?lang=de");
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-type"), /^text\/csv/);
+  assert.match(res.headers.get("content-disposition"), /attachment; filename="goldener-kegel-buchungen-\d{4}-\d{2}-\d{2}\.csv"/);
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  assert.deepEqual([...bytes.slice(0, 3)], [0xef, 0xbb, 0xbf], "UTF-8 BOM for Excel");
+  const text = new TextDecoder("utf-8", { ignoreBOM: false }).decode(bytes);
+  const lines = text.trim().split("\r\n");
+  assert.match(lines[0], /^"Referenz";"Typ";"Status"/);
+  const mine = lines.find((l) => l.includes(date));
+  assert.ok(mine.includes('"\'=HYPERLINK(""http://x"")"'), "formula is neutralised and quotes are escaped");
+  assert.ok(mine.includes('"1+2"') && mine.includes('"Bestätigt"') && mine.includes('"90,00"') && mine.includes('"sagte ""ja"""'));
+
+  const en = await (await admin.get("/api/admin/bookings/export.csv?lang=en")).text();
+  assert.match(en.split("\r\n")[0], /"Reference";"Type";"Status"/);
+});
+
 test("stripe webhook: signature required, payment confirms the booking, retries are harmless", async () => {
   const st = await startServer({
     PAYMENT_PROVIDER: "stripe",

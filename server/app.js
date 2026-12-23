@@ -30,6 +30,7 @@ import {
   updateBooking,
 } from "./bookings.js";
 import { startPayment, verifyStripeSignature } from "./payments.js";
+import { bookingsToCsv } from "./csv.js";
 import {
   clearSessionCookie,
   createLoginLimiter,
@@ -382,6 +383,17 @@ export function createApp(cfg, db) {
       q: q ? String(q).slice(0, 100) : undefined,
     });
     res.json({ bookings: rows.map(adminBooking) });
+  });
+
+  // All bookings (no row limit) as a CSV download for Excel
+  app.get("/api/admin/bookings/export.csv", adminOnly, guard, async (req, res) => {
+    await expireStale(db);
+    const rows = await listBookings(db, { limit: null });
+    const lang = req.query.lang === "en" ? "en" : "de";
+    const day = berlinNow().slice(0, 10);
+    res.setHeader("Content-Type", "text/csv; charset=utf-8");
+    res.setHeader("Content-Disposition", `attachment; filename="goldener-kegel-buchungen-${day}.csv"`);
+    res.send(bookingsToCsv(rows, lang));
   });
 
   app.post("/api/admin/bookings", adminOnly, guard, async (req, res) => {
