@@ -423,6 +423,14 @@ const AdminPage = () => {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
+              <a
+                className={`btn btnGhost ${styles.exportBtn}`}
+                href={`/api/admin/bookings/export.csv?lang=${lang}`}
+                download
+                title={t("admin.export.hint")}
+              >
+                ⤓ {t("admin.export")}
+              </a>
             </div>
             <div className={styles.tableWrap}>
               <table className={styles.table}>

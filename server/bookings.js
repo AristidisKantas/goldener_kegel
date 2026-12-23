@@ -144,7 +144,7 @@ export async function getBookingBySession(db, sessionId) {
   );
 }
 
-export async function listBookings(db, { from, to, status, q, includeCancelled = true } = {}) {
+export async function listBookings(db, { from, to, status, q, includeCancelled = true, limit = 500 } = {}) {
   const where = [];
   const params = [];
   if (from) {
@@ -170,7 +170,7 @@ export async function listBookings(db, { from, to, status, q, includeCancelled =
     );
   }
   const sql = `${SELECT_BOOKING} ${where.length ? "WHERE " + where.join(" AND ") : ""}
-               ORDER BY b.starts_at ASC, b.created_at ASC LIMIT 500`;
+               ORDER BY b.starts_at ASC, b.created_at ASC ${limit ? `LIMIT ${Number(limit)}` : ""}`;
   return (await db.query(sql, params)).map(mapRow);
 }
 
