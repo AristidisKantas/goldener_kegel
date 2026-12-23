@@ -1,69 +1,65 @@
 .topBar {
-  background-color: var(--secondary-color);
-  color: white;
-  font-size: 0.875rem;
-  padding: 0.5rem 1rem;
+  background: #120b0a;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
+.inner {
   display: flex;
-  justify-content: flex-end;
-  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 40px;
+}
 
-  span {
-    display: flex;
-    align-items: center;
-    white-space: nowrap; // Prevent breaking text
-  }
+.contacts {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
 
-  @media (max-width: 768px) {
-    gap: 1rem; // tighter spacing on mobile
-    font-size: 0.7rem; // shrink text
-    flex-wrap: wrap; // allow wrapping if needed
-    justify-content: center;
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  transition: color 0.2s;
 
-    .icon {
-      font-size: 0.65rem; // reduce icon size
-      margin-right: 0.25rem; // reduce spacing
-    }
+  &:hover {
+    color: var(--cream);
   }
 }
 
 .icon {
-  margin-right: 0.5rem;
-  font-size: 1rem;
-  color: var(--primary-color);
-}
-
-.link {
-  display: flex;
-  align-items: center;
-  color: white;
-  text-decoration: none;
-  color: var(--primary-color);
-
-  &:hover {
-    text-decoration: underline;
-  }
+  color: var(--gold);
+  font-size: 0.8rem;
 }
 
 .langButton {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  background: none;
-  border: 1px solid var(--primary-color);
-  border-radius: 4px;
-  color: var(--primary-color);
+  gap: 0.45rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--cream);
   cursor: pointer;
-  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   line-height: 1;
-  padding: 0.2rem 0.5rem;
+  padding: 0.35rem 0.8rem;
+  transition: background 0.2s, border-color 0.2s;
 
-  &:hover,
-  &:focus-visible {
-    background: var(--primary-color);
-    color: var(--secondary-color);
+  &:hover {
+    background: rgba(243, 219, 159, 0.1);
+    border-color: var(--cream);
+  }
+}
+
+@media (max-width: 640px) {
+  .email {
+    display: none;
   }
 }

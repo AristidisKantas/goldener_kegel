@@ -1,87 +1,69 @@
-.container {
+.wrap {
+  background: var(--bg);
+}
+
+.list {
   display: flex;
   flex-direction: column;
-  gap: 4rem;
-  padding: 2rem;
-
-  // background-image: url("/assets/background/logo2.webp");
-  // background-size: cover;
-  // background-position: center;
-  // background-repeat: no-repeat;
+  gap: clamp(3.5rem, 8vw, 6.5rem);
 }
 
-.section {
+.row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
   align-items: center;
-  gap: 2rem;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.normal {
-  .imageWrapper {
-    order: 1;
-  }
-  .textWrapper {
-    order: 2;
-  }
 }
 
 .reversed {
+  grid-template-columns: 1fr 1.1fr;
+
   .imageWrapper {
     order: 2;
-
-    @media (max-width: 768px) {
-      order: 1;
-    }
-  }
-
-  .textWrapper {
-    order: 1;
-
-    @media (max-width: 768px) {
-      order: 2;
-    }
   }
 }
 
 .imageWrapper {
-  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
 
   img {
     width: 100%;
-    height: 400px; // You can adjust this value
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 1rem;
+    transition: transform 0.8s var(--ease);
+  }
 
-    @media (max-width: 768px) {
-      height: auto;
-      aspect-ratio: 16 / 9;
-      border-radius: 0.5rem;
-    }
+  &:hover img {
+    transform: scale(1.04);
   }
 }
 
 .textWrapper {
-  // h2,
-  // p {
-  //   text-shadow: -1px -1px 0 black, 1px -1px 0 black, -1px 1px 0 black,
-  //     1px 1px 0 black;
-  // }
-
   h2 {
-    font-size: 2rem;
-    font-family: var(--font-heading);
-    margin-bottom: 1rem;
-    color: var(--primary-color);
+    font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+    color: var(--cream);
+    margin-bottom: 1.25rem;
+    text-wrap: balance;
   }
 
   p {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--primary-color);
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .row,
+  .reversed {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .reversed .imageWrapper {
+    order: 0;
   }
 }

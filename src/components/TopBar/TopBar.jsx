@@ -8,13 +8,19 @@ const TopBar = () => {
 
   return (
     <div className={styles.topBar}>
-      <div className={styles.container}>
-        <a href="tel:0221 16943399" className={styles.link}>
-          <FaPhoneAlt className={styles.icon} /> 0221 16943399
-        </a>
-        <a href="mailto:goldenerkegel@gmail.com" className={styles.link}>
-          <FaEnvelope className={styles.icon} /> goldenerkegel@gmail.com
-        </a>
+      <div className={`container ${styles.inner}`}>
+        <div className={styles.contacts}>
+          <a href="tel:+49221 16943399" className={styles.link}>
+            <FaPhoneAlt className={styles.icon} aria-hidden="true" /> 0221 16943399
+          </a>
+          <a
+            href="mailto:goldenerkegel@gmail.com"
+            className={`${styles.link} ${styles.email}`}
+          >
+            <FaEnvelope className={styles.icon} aria-hidden="true" />{" "}
+            goldenerkegel@gmail.com
+          </a>
+        </div>
         <button
           type="button"
           className={styles.langButton}

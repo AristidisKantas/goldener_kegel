@@ -1,46 +1,69 @@
-.gallerySection {
-    padding: 4rem 2rem;
-    background-color: var(--background);
-    color: var(--text);
-    text-align: center;
-  
-    .heading {
-      font-size: 2.5rem;
-      font-family: var(--font-heading);
-      color: var(--primary-color);
-      margin-bottom: 2rem;
-    }
+.section {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+.head {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+
+  h2 {
+    font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+    color: var(--cream);
   }
-  
-  .gridGallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1rem;
-  
-    .gridItem {
-      background-color: #f5f5f5;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      border-radius: 1rem;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.3s ease;
-  
-        &:hover {
-          transform: scale(1.05);
-        }
-      }
-    }
+}
+
+// Masonry-style columns: portrait and landscape photos sit together without cropping
+.grid {
+  columns: 3 280px;
+  column-gap: 1rem;
+}
+
+.item {
+  display: block;
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--surface-2);
+  break-inside: avoid;
+  position: relative;
+
+  img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.6s var(--ease), filter 0.4s;
   }
-  
-  .carousel .slide img {
-    height: 300px;
-    object-fit: cover;
-    border-radius: 1rem;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(27, 18, 16, 0.45), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.35s;
   }
-  
+
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.05);
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    columns: 2;
+    column-gap: 0.6rem;
+  }
+
+  .item {
+    margin-bottom: 0.6rem;
+  }
+}

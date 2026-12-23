@@ -1,99 +1,55 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import styles from "./Gallery.module.scss";
-import { Carousel } from "react-responsive-carousel";
-import "react-responsive-carousel/lib/styles/carousel.min.css";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 import { useLanguage } from "../../i18n/useLanguage";
 
-const images = [
-  {
-    src: "/assets/gallery/img1.webp",
-    alt: "gallery.alt1",
-  },
-  {
-    src: "/assets/gallery/img2.webp",
-    alt: "gallery.alt2",
-  },
-  {
-    src: "/assets/gallery/img3.webp",
-    alt: "gallery.alt3",
-  },
-  {
-    src: "/assets/gallery/img4.webp",
-    alt: "gallery.alt4",
-  },
-  {
-    src: "/assets/gallery/img5.webp",
-    alt: "gallery.alt5",
-  },
-  {
-    src: "/assets/gallery/img6.webp",
-    alt: "gallery.alt6",
-  },
-  {
-    src: "/assets/gallery/img7.webp",
-    alt: "gallery.alt7",
-  },
-  {
-    src: "/assets/gallery/img8.webp",
-    alt: "gallery.alt8",
-  },
-  {
-    src: "/assets/gallery/img9.webp",
-    alt: "gallery.alt9",
-  },
-  {
-    src: "/assets/gallery/img10.webp",
-    alt: "gallery.alt10",
-  },
-  {
-    src: "/assets/gallery/img11.webp",
-    alt: "gallery.alt11",
-  },
-];
+const images = Array.from({ length: 14 }, (_, i) => ({
+  src: `/assets/gallery/img${i + 1}.webp`,
+  altKey: `gallery.alt${i + 1}`,
+}));
 
 const Gallery = () => {
   const { t } = useLanguage();
-  const [isMobile, setIsMobile] = useState(false);
+  const [index, setIndex] = useState(-1);
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+  const slides = images.map((img) => ({ src: img.src, alt: t(img.altKey) }));
 
   return (
-    <>
-      <section className={styles.gallerySection} id="gallery">
-        <h2 className={styles.heading}>{t("gallery.heading")}</h2>
-        {isMobile ? (
-          <Carousel
-          showThumbs={false}
-          infiniteLoop
-          axis="horizontal"
-          preventMovementUntilSwipeScrollTolerance={true}
-          swipeScrollTolerance={50}
-          >
-            {images.map((img, index) => (
-              <div key={index}>
-                <img loading="lazy" src={img.src} alt={t(img.alt)} />
-              </div>
-            ))}
-          </Carousel>
-        ) : (
-          <div className={styles.gridGallery}>
-            {images.map((img, index) => (
-              <div key={index} className={styles.gridItem}>
-                <img loading="lazy" src={img.src} alt={t(img.alt)} />
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-    </>
+    <section className={`section ${styles.section}`} id="gallery">
+      <div className="container">
+        <div className={styles.head}>
+          <span className="eyebrow">{t("gallery.eyebrow")}</span>
+          <h2>{t("gallery.heading")}</h2>
+        </div>
+
+        <div className={styles.grid}>
+          {images.map((img, i) => (
+            <button
+              key={img.src}
+              type="button"
+              className={styles.item}
+              onClick={() => setIndex(i)}
+              aria-label={`${t("gallery.open")}: ${t(img.altKey)}`}
+            >
+              <img src={img.src} alt={t(img.altKey)} loading="lazy" />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <Lightbox
+        open={index >= 0}
+        index={index}
+        close={() => setIndex(-1)}
+        slides={slides}
+        labels={{
+          Previous: t("gallery.prev"),
+          Next: t("gallery.next"),
+          Close: t("gallery.close"),
+        }}
+      />
+    </section>
   );
 };
 
