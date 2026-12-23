@@ -1,10 +1,13 @@
 import React from "react";
 import styles from "./KegelAlleys.module.scss";
 import { FaPhoneAlt } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/useLanguage";
+import { useFlags } from "../../flags/useFlags";
 
 const KegelAlleys = () => {
   const { t } = useLanguage();
+  const { flags } = useFlags();
 
   return (
     <section className={`section ${styles.section}`} id="kegel-alleys">
@@ -26,6 +29,11 @@ const KegelAlleys = () => {
             <a href="tel:+49221 16943399" className="btn btnDark">
               <FaPhoneAlt aria-hidden="true" /> 0221 16943399
             </a>
+            {flags.customer_online_booking && (
+              <Link to="/buchen" className="btn btnPrimary">
+                {t("reserve.online")}
+              </Link>
+            )}
           </div>
           <a href="#kegel-terms" className={styles.termsLink}>
             {t("alleys.termsLink")} →

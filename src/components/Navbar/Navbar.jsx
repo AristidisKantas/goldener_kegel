@@ -4,11 +4,13 @@ import { Link } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
 import { FaPhoneAlt } from "react-icons/fa";
 import { useLanguage } from "../../i18n/useLanguage";
+import { useFlags } from "../../flags/useFlags";
 
 const PHONE_HREF = "tel:+49221 16943399";
 
 const Navbar = () => {
   const { t } = useLanguage();
+  const { flags } = useFlags();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => {
@@ -58,13 +60,23 @@ const Navbar = () => {
           <a href="/#contact" onClick={closeMenu}>
             {t("nav.contact")}
           </a>
-          <a
-            href={PHONE_HREF}
-            className={`btn btnPrimary ${styles.cta}`}
-            onClick={closeMenu}
-          >
-            <FaPhoneAlt aria-hidden="true" /> {t("nav.reserve")}
-          </a>
+          {flags.customer_online_booking ? (
+            <Link
+              to="/buchen"
+              className={`btn btnPrimary ${styles.cta}`}
+              onClick={closeMenu}
+            >
+              {t("reserve.online")}
+            </Link>
+          ) : (
+            <a
+              href={PHONE_HREF}
+              className={`btn btnPrimary ${styles.cta}`}
+              onClick={closeMenu}
+            >
+              <FaPhoneAlt aria-hidden="true" /> {t("nav.reserve")}
+            </a>
+          )}
         </nav>
 
         <div className={styles.actions}>

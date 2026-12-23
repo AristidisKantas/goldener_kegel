@@ -1,12 +1,16 @@
 import React from "react";
 import styles from "./BowlingTerms.module.scss";
 import { FaUsers, FaClock, FaEuroSign, FaMoneyBillWave, FaPhoneAlt } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/useLanguage";
+import { useFlags } from "../../flags/useFlags";
 
 const SLOTS = ["16:00–18:00", "18:00–20:00", "20:00–22:00", "22:00–24:00"];
 
 const BowlingTerms = () => {
   const { t } = useLanguage();
+  const { flags, payment } = useFlags();
+  const onlineDeposit = flags.customer_online_booking && payment?.provider !== "cash";
   const unit = t("terms.slots.unit");
 
   return (
@@ -70,13 +74,22 @@ const BowlingTerms = () => {
               <strong>{t("terms.deposit.value")}</strong>
             </p>
             <p>{t("terms.deposit.p1")}</p>
+            {onlineDeposit && <p>{t("terms.deposit.online")}</p>}
             <p>{t("terms.deposit.p2")}</p>
           </article>
         </div>
 
         <div className={styles.cta}>
           <span>{t("terms.cta")}</span>
-          <a href="tel:+49221 16943399" className="btn btnPrimary">
+          {flags.customer_online_booking && (
+            <Link to="/buchen" className="btn btnPrimary">
+              {t("reserve.online")}
+            </Link>
+          )}
+          <a
+            href="tel:+49221 16943399"
+            className={flags.customer_online_booking ? "btn btnGhost" : "btn btnPrimary"}
+          >
             <FaPhoneAlt aria-hidden="true" /> 0221 16943399
           </a>
         </div>
