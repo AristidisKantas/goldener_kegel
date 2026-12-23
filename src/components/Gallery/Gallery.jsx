@@ -4,7 +4,7 @@ import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import { useLanguage } from "../../i18n/useLanguage";
 
-const images = Array.from({ length: 11 }, (_, i) => ({
+const images = Array.from({ length: 14 }, (_, i) => ({
   src: `/assets/gallery/img${i + 1}.webp`,
   altKey: `gallery.alt${i + 1}`,
 }));

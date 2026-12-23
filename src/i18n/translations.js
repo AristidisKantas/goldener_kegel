@@ -92,6 +92,9 @@ const translations = {
     "gallery.alt9": "Gastraum mit blauer Wand, Schwarz-Weiß-Fotos, altem Radio und Sitzbänken",
     "gallery.alt10": "Zwei Gäste stoßen an der Theke mit Kölsch an",
     "gallery.alt11": "Gin-Flaschen auf einem Holzregal an der Bar",
+    "gallery.alt12": "Weihnachtlich dekorierter Gastraum mit roten Christbaumkugeln, leuchtenden roten Schleifen und Neon-Schriftzug",
+    "gallery.alt13": "Alte Schreibmaschine auf der Fensterbank neben einem geschmückten Weihnachtsbaum",
+    "gallery.alt14": "Regal mit alten Büchern und Lichterkette, dazu Gitarre und rote Weihnachtskugeln",
 
     "contact.eyebrow": "Besuchen Sie uns",
     "contact.heading": "Kontaktieren Sie uns",
@@ -209,6 +212,9 @@ const translations = {
     "gallery.alt9": "Bar room with a blue wall, black-and-white photos, an old radio and bench seating",
     "gallery.alt10": "Two guests toasting with Kölsch at the bar",
     "gallery.alt11": "Gin bottles on a wooden shelf at the bar",
+    "gallery.alt12": "Bar room decorated for Christmas with red baubles, glowing red bows and the neon sign",
+    "gallery.alt13": "Old typewriter on the windowsill next to a decorated Christmas tree",
+    "gallery.alt14": "Shelf with old books and fairy lights, with a guitar and red Christmas baubles",
 
     "contact.eyebrow": "Come and visit us",
     "contact.heading": "Contact us",
