@@ -27,6 +27,9 @@ const KegelAlleys = () => {
               <FaPhoneAlt aria-hidden="true" /> 0221 16943399
             </a>
           </div>
+          <a href="#kegel-terms" className={styles.termsLink}>
+            {t("alleys.termsLink")} →
+          </a>
         </div>
 
         <div className={styles.images}>
