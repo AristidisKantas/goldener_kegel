@@ -1,39 +1,52 @@
 .placeholder {
-  min-height: 300px;
+  min-height: 360px;
   height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  padding: 1.5rem;
+  gap: 1.1rem;
+  padding: 2rem 1.5rem;
   text-align: center;
-  background-color: var(--secondary-color);
-  color: var(--primary-color);
-  font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.12), transparent 55%),
+    var(--surface);
 
   p {
     max-width: 420px;
   }
 
-  a {
+  p a {
+    color: var(--cream);
     text-decoration: underline;
   }
 
   button {
-    padding: 0.6rem 1.4rem;
-    background-color: var(--primary-color);
-    color: var(--secondary-color);
+    padding: 0.85rem 1.6rem;
+    min-height: 48px;
+    background: var(--amber);
+    color: var(--ink);
     border: none;
-    border-radius: var(--border-radius);
-    font: inherit;
-    font-weight: 600;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     cursor: pointer;
+    transition: transform 0.25s var(--ease), background 0.25s;
 
     &:hover {
-      opacity: 0.9;
+      background: #ffc233;
+      transform: translateY(-2px);
     }
+  }
+
+  > a {
+    color: var(--cream);
+    text-decoration: underline;
   }
 }

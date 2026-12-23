@@ -3,40 +3,36 @@ import styles from "./AlternatingSections.module.scss";
 import { useLanguage } from "../../i18n/useLanguage";
 
 const sections = [
-  {
-    id: 1,
-    image: "/assets/alternatingSections/image1.webp",
-  },
-  {
-    id: 2,
-    image: "/assets/alternatingSections/wide3.webp",
-  },
-  // You can add more sections here
+  { id: 1, image: "/assets/alternatingSections/image1.webp" },
+  { id: 2, image: "/assets/alternatingSections/wide3.webp" },
 ];
 
 const AlternatingSections = () => {
   const { t } = useLanguage();
+
   return (
-    <>
-      <section className={styles.container}>
+    <section className={`section ${styles.wrap}`}>
+      <div className={`container ${styles.list}`}>
         {sections.map((section, index) => (
-          <div
-            key={index}
-            className={`${styles.section} ${
-              index % 2 === 0 ? styles.normal : styles.reversed
-            }`}
+          <article
+            key={section.id}
+            className={`${styles.row} ${index % 2 === 1 ? styles.reversed : ""}`}
           >
             <div className={styles.imageWrapper}>
-              <img src={section.image} alt={t(`sections.${section.id}.alt`)} />
+              <img
+                src={section.image}
+                alt={t(`sections.${section.id}.alt`)}
+                loading="lazy"
+              />
             </div>
             <div className={styles.textWrapper}>
               <h2>{t(`sections.${section.id}.title`)}</h2>
               <p>{t(`sections.${section.id}.text`)}</p>
             </div>
-          </div>
+          </article>
         ))}
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

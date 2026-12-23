@@ -7,7 +7,9 @@ const translations = {
 
     "nav.logoAlt": "Goldener Kegel Logo",
     "nav.home": "Startseite",
-    "nav.book": "Jetzt buchen",
+    "nav.book": "Kegelbahnen",
+    "nav.reserve": "Reservieren",
+    "nav.aria": "Hauptnavigation",
     "nav.gallery": "Galerie",
     "nav.contact": "Kontakt",
     "nav.menuOpen": "Menü öffnen",
@@ -17,10 +19,14 @@ const translations = {
     "home.description":
       "Goldener Kegel in Köln: Bar mit zwei Kegelbahnen, frisch gezapftem Bier, Gin Tonics und saisonalen Cocktails. Jetzt reservieren unter 0221 16943399.",
 
+    "hero.eyebrow": "Bar & Kegelbahnen in Köln",
     "hero.title": "Willkommen beim Goldenen Kegel!",
     "hero.text":
       "Tauche ein in die gemütliche Atmosphäre unserer Bar, wo klassische Pub-Vibes auf modernen Charme treffen. Genieße die besten Whiskeys, frisch gezapfte Biere und erfrischende Gin Tonics - verfeinert mit einer Vielfalt an handverlesenen Botanicals. Unsere saisonalen Cocktails bringen zu jeder Jahreszeit das gewisse Etwas ins Glas.",
-    "hero.book": "Jetzt buchen",
+    "hero.book": "Jetzt reservieren",
+    "hero.fact1": "2 Kegelbahnen",
+    "hero.fact2": "Live-Musik",
+    "hero.fact3": "Live-Fußball",
     "hero.menu": "Menu",
 
     "alleys.logoAlt": "Goldener Kegel Logo",
@@ -46,7 +52,12 @@ const translations = {
     "sections.2.alt":
       "Gastraum mit Musik-Fotografien an der blauen Wand, Geige, altem Radio und Neon-Schriftzug",
 
+    "gallery.eyebrow": "Impressionen",
     "gallery.heading": "Unsere Galerie",
+    "gallery.open": "Bild vergrößern",
+    "gallery.prev": "Zurück",
+    "gallery.next": "Weiter",
+    "gallery.close": "Schließen",
     "gallery.alt1": "Leuchtschriftzug „Goldener Kegel“ an der Wand zwischen zwei Wandlampen",
     "gallery.alt2": "Barkeeper am Zapfhahn, darüber hängende Gläser",
     "gallery.alt3": "Sitzecke mit Neon-Schriftzug, grüner Bankerlampe und Schwarz-Weiß-Porträts",
@@ -60,7 +71,11 @@ const translations = {
     "gallery.alt10": "Zwei Gäste stoßen an der Theke mit Kölsch an",
     "gallery.alt11": "Gin-Flaschen auf einem Holzregal an der Bar",
 
+    "contact.eyebrow": "Besuchen Sie uns",
     "contact.heading": "Kontaktieren Sie uns",
+    "contact.phone": "Telefon",
+    "contact.email": "E-Mail",
+    "contact.address": "Adresse",
 
     "map.iframeTitle": "Google Maps: Standort Goldener Kegel",
     "map.text":
@@ -87,7 +102,9 @@ const translations = {
 
     "nav.logoAlt": "Goldener Kegel logo",
     "nav.home": "Home",
-    "nav.book": "Book now",
+    "nav.book": "Bowling alleys",
+    "nav.reserve": "Reserve",
+    "nav.aria": "Main navigation",
     "nav.gallery": "Gallery",
     "nav.contact": "Contact",
     "nav.menuOpen": "Open menu",
@@ -97,10 +114,14 @@ const translations = {
     "home.description":
       "Goldener Kegel in Cologne: a bar with two bowling alleys (Kegelbahnen), freshly tapped beer, gin & tonics and seasonal cocktails. Reserve now on +49 221 16943399.",
 
+    "hero.eyebrow": "Bar & bowling alleys in Cologne",
     "hero.title": "Welcome to the Goldener Kegel!",
     "hero.text":
       "Dive into the cozy atmosphere of our bar, where classic pub vibes meet modern charm. Enjoy the finest whiskeys, freshly tapped beers and refreshing gin & tonics – refined with a variety of hand-picked botanicals. Our seasonal cocktails bring something special to your glass in every season.",
-    "hero.book": "Book now",
+    "hero.book": "Reserve now",
+    "hero.fact1": "2 bowling alleys",
+    "hero.fact2": "Live music",
+    "hero.fact3": "Live football",
     "hero.menu": "Menu",
 
     "alleys.logoAlt": "Goldener Kegel logo",
@@ -126,7 +147,12 @@ const translations = {
     "sections.2.alt":
       "Bar room with music photographs on the blue wall, a violin, an old radio and a neon sign",
 
+    "gallery.eyebrow": "Impressions",
     "gallery.heading": "Our gallery",
+    "gallery.open": "Enlarge image",
+    "gallery.prev": "Previous",
+    "gallery.next": "Next",
+    "gallery.close": "Close",
     "gallery.alt1": "Neon sign “Goldener Kegel” on the wall between two wall lamps",
     "gallery.alt2": "Bartender at the tap, glasses hanging above",
     "gallery.alt3": "Seating area with neon sign, green banker's lamp and black-and-white portraits",
@@ -140,7 +166,11 @@ const translations = {
     "gallery.alt10": "Two guests toasting with Kölsch at the bar",
     "gallery.alt11": "Gin bottles on a wooden shelf at the bar",
 
+    "contact.eyebrow": "Come and visit us",
     "contact.heading": "Contact us",
+    "contact.phone": "Phone",
+    "contact.email": "Email",
+    "contact.address": "Address",
 
     "map.iframeTitle": "Google Maps: location of Goldener Kegel",
     "map.text":

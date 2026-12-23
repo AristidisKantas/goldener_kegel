@@ -1,31 +1,35 @@
 .page {
   max-width: 800px;
   margin: 0 auto;
-  padding: 3rem 1.5rem 4rem;
-  color: var(--primary-color);
-  font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+  padding: 3.5rem 1.5rem 5rem;
+  color: var(--text);
   font-size: 1rem;
-  line-height: 1.7;
+  line-height: 1.75;
 
   h1 {
-    font-family: var(--font-heading);
-    font-size: 2rem;
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    color: var(--cream);
     margin-bottom: 2rem;
   }
 
   h2 {
+    font-family: var(--font-body);
     font-size: 1.25rem;
-    margin: 2rem 0 0.75rem;
+    color: var(--cream);
+    margin: 2.25rem 0 0.75rem;
   }
 
   h3 {
+    font-family: var(--font-body);
     font-size: 1.05rem;
+    color: var(--cream);
     margin: 1.25rem 0 0.5rem;
   }
 
   p,
   ul {
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.85rem;
+    color: var(--muted);
   }
 
   ul {
@@ -33,6 +37,7 @@
   }
 
   a {
+    color: var(--cream);
     text-decoration: underline;
   }
 }

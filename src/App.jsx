@@ -16,8 +16,12 @@ import { useLanguage } from "./i18n/useLanguage";
 
 const buttonBase = {
   fontSize: "13px",
-  borderRadius: "5px",
-  padding: "8px 16px",
+  fontWeight: 600,
+  borderRadius: "999px",
+  padding: "10px 20px",
+  margin: "8px 8px 8px 0",
+  border: 0,
+  cursor: "pointer",
 };
 
 const App = () => {
@@ -46,14 +50,33 @@ const App = () => {
         enableDeclineButton
         flipButtons
         cookieName={CONSENT_COOKIE}
-        style={{ background: "#2B373B" }}
-        buttonStyle={{ ...buttonBase, background: "#f5c518", color: "#000" }}
-        declineButtonStyle={{ ...buttonBase, background: "#f5c518", color: "#000" }}
+        style={{
+          background: "#261a17",
+          color: "#f6ecd6",
+          border: "1px solid rgba(243,219,159,.2)",
+          borderRadius: "16px",
+          boxShadow: "0 18px 50px rgba(0,0,0,.5)",
+          width: "min(100% - 1.5rem, 880px)",
+          left: "50%",
+          transform: "translateX(-50%)",
+          bottom: "0.75rem",
+          fontSize: "14px",
+          lineHeight: 1.55,
+          alignItems: "center",
+        }}
+        contentStyle={{ flex: "1 1 320px", margin: "12px 16px" }}
+        buttonStyle={{ ...buttonBase, background: "#ffb703", color: "#1b1210" }}
+        declineButtonStyle={{
+          ...buttonBase,
+          background: "transparent",
+          color: "#f3db9f",
+          border: "1px solid rgba(243,219,159,.5)",
+        }}
         expires={150}
         onAccept={loadGoogleAnalytics}
       >
         {t("cookie.text")}{" "}
-        <Link to="/datenschutz" style={{ color: "#f5c518" }}>
+        <Link to="/datenschutz" style={{ color: "#f3db9f", textDecoration: "underline" }}>
           {t("cookie.privacy")}
         </Link>
       </CookieConsent>
