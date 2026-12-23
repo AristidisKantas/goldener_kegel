@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styles from "./Admin.module.scss";
 import { api } from "../api";
+import { useLanguage } from "../i18n/useLanguage";
 import { SLOTS, addDays, formatPrice, slotRange } from "../../shared/booking-rules.js";
 
 const hhmm = (iso) => iso.slice(11, 16);
@@ -13,19 +14,20 @@ function toRange(date, from, to) {
   return { startsAt, endsAt: `${endDate}T${to}` };
 }
 
-const FIELD_LABELS = {
-  startsAt: "Beginn",
-  endsAt: "Ende",
-  lanes: "Bahn",
-  name: "Name",
-  email: "E-Mail",
-  phone: "Telefon",
-  partySize: "Personen",
-  notes: "Hinweis",
-  adminNote: "Interne Notiz",
+const FIELD_KEYS = {
+  startsAt: "edit.from",
+  endsAt: "edit.to",
+  lanes: "edit.lane",
+  name: "edit.name",
+  email: "edit.email",
+  phone: "edit.phone",
+  partySize: "edit.people",
+  notes: "edit.customerNote",
+  adminNote: "edit.adminNote",
 };
 
 const BookingEditor = ({ booking, draft, onClose, onSaved }) => {
+  const { t } = useLanguage();
   const isNew = !booking;
   const initialStart = booking?.startsAt ?? draft?.startsAt ?? `${draft?.date}T${SLOTS[0].start}`;
   const initialEnd = booking?.endsAt ?? draft?.endsAt ?? slotRange(draft?.date, 0, 1)?.endsAt;
@@ -66,12 +68,12 @@ const BookingEditor = ({ booking, draft, onClose, onSaved }) => {
       await fn();
       onSaved();
     } catch (err) {
-      if (err.status === 409) setError("Diese Bahn ist zu dieser Zeit schon belegt.");
+      if (err.status === 409) setError(t("edit.err.taken"));
       else if (err.status === 422 && err.data?.fields) {
-        const names = Object.keys(err.data.fields).map((k) => FIELD_LABELS[k] || k);
-        setError(`Bitte prüfen: ${names.join(", ")}`);
-      } else if (err.status === 401) setError("Sitzung abgelaufen – bitte neu anmelden.");
-      else setError("Speichern fehlgeschlagen.");
+        const names = Object.keys(err.data.fields).map((k) => (FIELD_KEYS[k] ? t(FIELD_KEYS[k]) : k));
+        setError(t("edit.err.check", { fields: names.join(", ") }));
+      } else if (err.status === 401) setError(t("edit.err.session"));
+      else setError(t("edit.err.save"));
     } finally {
       setBusy(false);
     }
@@ -96,7 +98,7 @@ const BookingEditor = ({ booking, draft, onClose, onSaved }) => {
 
   const save = (e) => {
     e.preventDefault();
-    if (form.lanes.length === 0) return setError("Bitte mindestens eine Bahn wählen.");
+    if (form.lanes.length === 0) return setError(t("edit.err.noLane"));
     run(async () => {
       if (isNew) {
         await api("/api/admin/bookings", {
@@ -120,38 +122,43 @@ const BookingEditor = ({ booking, draft, onClose, onSaved }) => {
   const isBlock = form.kind === "block";
 
   return (
-    <div className={styles.overlay} role="dialog" aria-modal="true" aria-label="Buchung bearbeiten">
+    <div className={styles.overlay} role="dialog" aria-modal="true" aria-label={t("edit.aria")}>
       <form className={styles.editor} onSubmit={save}>
         <div className={styles.editorHead}>
           <h2>
-            {isNew ? (isBlock ? "Bahn sperren" : "Neue Buchung") : isBlock ? "Sperre" : `Buchung ${booking.ref}`}
+            {isNew
+              ? isBlock
+                ? t("edit.titleBlockNew")
+                : t("edit.titleNew")
+              : isBlock
+                ? t("edit.titleBlock")
+                : t("edit.title", { ref: booking.ref })}
           </h2>
-          <button type="button" className={styles.close} onClick={onClose} aria-label="Schließen">
+          <button type="button" className={styles.close} onClick={onClose} aria-label={t("edit.close")}>
             ✕
           </button>
         </div>
 
         {booking?.needsAttention && (
           <p className={styles.errorBox}>
-            Achtung: Zahlung eingegangen, aber die Bahn war nicht mehr frei (oder die Buchung wurde storniert). Bitte
-            in Stripe erstatten oder Kunden kontaktieren.{" "}
+            {t("edit.attention")}{" "}
             <button type="button" onClick={() => run(() => api(`/api/admin/bookings/${booking.id}`, { method: "PATCH", admin: true, body: { needsAttention: false } }))}>
-              Erledigt
+              {t("edit.attentionDone")}
             </button>
           </p>
         )}
 
         <div className={styles.row3}>
           <label>
-            <span>Datum</span>
+            <span>{t("edit.date")}</span>
             <input type="date" value={form.date} onChange={set("date")} required />
           </label>
           <label>
-            <span>Von</span>
+            <span>{t("edit.from")}</span>
             <input type="time" value={form.from} onChange={set("from")} required />
           </label>
           <label>
-            <span>Bis</span>
+            <span>{t("edit.to")}</span>
             <input type="time" value={form.to} onChange={set("to")} required />
           </label>
         </div>
@@ -164,31 +171,31 @@ const BookingEditor = ({ booking, draft, onClose, onSaved }) => {
           <button
             type="button"
             onClick={() => setForm((f) => ({ ...f, to: f.to === "00:00" ? "01:00" : f.to }))}
-            title="Letzten Slot spontan verlängern"
+            title={t("edit.extendTitle")}
           >
-            Verlängern
+            {t("edit.extend")}
           </button>
         </div>
-        <p className={styles.small}>Ende nach Mitternacht (z. B. 00:30) = automatisch am Folgetag.</p>
+        <p className={styles.small}>{t("edit.midnightHint")}</p>
 
         <fieldset className={styles.lanes}>
-          <legend>Bahn</legend>
+          <legend>{t("edit.lane")}</legend>
           {[1, 2].map((lane) => (
             <label key={lane} className={styles.inline}>
               <input type="checkbox" checked={form.lanes.includes(lane)} onChange={() => toggleLane(lane)} />
-              Bahn {lane}
+              {t("edit.laneN", { n: lane })}
             </label>
           ))}
         </fieldset>
 
         <div className={styles.row2}>
           <label>
-            <span>{isBlock ? "Titel (z. B. Wartung, Firmenfeier)" : "Name"}</span>
+            <span>{isBlock ? t("edit.blockTitle") : t("edit.name")}</span>
             <input value={form.name} onChange={set("name")} required={!isBlock} />
           </label>
           {!isBlock && (
             <label>
-              <span>Personen</span>
+              <span>{t("edit.people")}</span>
               <input type="number" min="1" value={form.partySize} onChange={set("partySize")} />
             </label>
           )}
@@ -197,11 +204,11 @@ const BookingEditor = ({ booking, draft, onClose, onSaved }) => {
         {!isBlock && (
           <div className={styles.row2}>
             <label>
-              <span>Telefon</span>
+              <span>{t("edit.phone")}</span>
               <input type="tel" value={form.phone} onChange={set("phone")} />
             </label>
             <label>
-              <span>E-Mail</span>
+              <span>{t("edit.email")}</span>
               <input type="email" value={form.email} onChange={set("email")} />
             </label>
           </div>
@@ -209,24 +216,24 @@ const BookingEditor = ({ booking, draft, onClose, onSaved }) => {
 
         {!isBlock && (
           <label>
-            <span>Hinweis des Kunden</span>
+            <span>{t("edit.customerNote")}</span>
             <textarea rows="2" value={form.notes} onChange={set("notes")} />
           </label>
         )}
         <label>
-          <span>Interne Notiz</span>
+          <span>{t("edit.adminNote")}</span>
           <textarea rows="2" value={form.adminNote} onChange={set("adminNote")} />
         </label>
 
         {!isBlock && (
           <div className={styles.row2}>
             <label>
-              <span>Status</span>
+              <span>{t("edit.status")}</span>
               <select value={form.status} onChange={set("status")}>
-                <option value="pending_payment">Anzahlung offen</option>
-                <option value="confirmed">Bestätigt</option>
-                {!isNew && <option value="cancelled">Storniert</option>}
-                {!isNew && <option value="expired">Abgelaufen</option>}
+                <option value="pending_payment">{t("admin.status.pending_payment")}</option>
+                <option value="confirmed">{t("admin.status.confirmed")}</option>
+                {!isNew && <option value="cancelled">{t("admin.status.cancelled")}</option>}
+                {!isNew && <option value="expired">{t("admin.status.expired")}</option>}
               </select>
             </label>
             <label className={`${styles.inline} ${styles.paid}`}>
@@ -235,15 +242,18 @@ const BookingEditor = ({ booking, draft, onClose, onSaved }) => {
                 checked={form.depositPaid}
                 onChange={(e) => setForm((f) => ({ ...f, depositPaid: e.target.checked }))}
               />
-              Anzahlung erhalten ({formatPrice(booking?.depositCents ?? 9000)})
+              {t("edit.depositReceived", { amount: formatPrice(booking?.depositCents ?? 9000) })}
             </label>
           </div>
         )}
 
         {booking && (
           <p className={styles.small}>
-            Quelle: {booking.source === "customer" ? "Online-Buchung" : "Admin"} · Zahlung: {booking.paymentProvider || "–"} ·
-            angelegt {booking.createdAt?.slice(0, 16).replace("T", " ")}
+            {t("edit.source", {
+              source: booking.source === "customer" ? t("edit.source.customer") : t("edit.source.admin"),
+              provider: booking.paymentProvider || "–",
+              created: booking.createdAt?.slice(0, 16).replace("T", " "),
+            })}
           </p>
         )}
 
@@ -251,21 +261,21 @@ const BookingEditor = ({ booking, draft, onClose, onSaved }) => {
 
         <div className={styles.editorActions}>
           <button type="submit" className="btn btnPrimary" disabled={busy}>
-            Speichern
+            {t("edit.save")}
           </button>
           {booking && !isBlock && booking.paymentStatus !== "paid" && (
             <button type="button" className="btn btnDark" disabled={busy} onClick={() => action("/mark-paid")}>
-              Anzahlung erhalten &amp; bestätigen
+              {t("edit.markPaid")}
             </button>
           )}
           {booking && booking.status !== "cancelled" && (
-            <button type="button" className="btn btnGhost" disabled={busy} onClick={() => confirm("Wirklich stornieren? Die Bahn wird wieder frei. Eine Rückerstattung musst du ggf. selbst veranlassen.") && action("/cancel")}>
-              Stornieren
+            <button type="button" className="btn btnGhost" disabled={busy} onClick={() => confirm(t("edit.confirmCancel")) && action("/cancel")}>
+              {t("edit.cancel")}
             </button>
           )}
           {booking && (
-            <button type="button" className={styles.danger} disabled={busy} onClick={() => confirm("Endgültig löschen?") && action("", "DELETE")}>
-              Löschen
+            <button type="button" className={styles.danger} disabled={busy} onClick={() => confirm(t("edit.confirmDelete")) && action("", "DELETE")}>
+              {t("edit.delete")}
             </button>
           )}
         </div>

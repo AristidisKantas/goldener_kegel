@@ -174,6 +174,15 @@ Für die Entwicklung mit Hot-Reload: `npm run dev:server` und in einem zweiten T
 Tests: `npm test` (Regeln, Doppelbuchung bei gleichzeitigen Anfragen, Verfügbarkeit, Ablauf von Reservierungen,
 Admin-Login/CSRF, Stripe-Webhook-Signatur und Wiederholungen, Feature-Flag-Kombinationen).
 
+## 8b. Admin als App auf dem Handy (PWA)
+
+`/admin` ist ein eigener Vollbild-Bildschirm (ohne Kopfzeile/Fußzeile) und lässt sich wie eine App installieren:
+
+- **Android (Chrome):** `/admin` öffnen → Button „App installieren“ (oder Menü ⋮ → „App installieren“).
+- **iPhone/iPad (Safari):** `/admin` öffnen → „Teilen“ → „Zum Home-Bildschirm“.
+
+Die App lädt Buchungen immer live vom Server (kein Offline-Betrieb, keine Daten im Cache). Ohne Verbindung erscheint nur eine Hinweisseite. Die Anmeldung gilt 12 Stunden. Sprache: Knopf DE/EN oben rechts.
+
 ## 9. Was noch nicht getestet ist
 
 - Echte Stripe-Aufrufe (Checkout-Session, echter Webhook) – nur die Signaturprüfung und die Verarbeitung sind getestet.

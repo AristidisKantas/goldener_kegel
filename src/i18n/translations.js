@@ -1,7 +1,8 @@
 import booking from "./bookingTranslations.js";
+import admin from "./adminTranslations.js";
 
 // All visible texts of the site, German (default) and English.
-// Legal pages (Impressum, Datenschutz) stay German only: the German text is the legally binding one.
+// Legal pages have their own DE/EN text; the German text is the legally binding one.
 const base = {
   de: {
     "lang.buttonText": "EN",
@@ -227,7 +228,7 @@ const base = {
     "map.iframeTitle": "Google Maps: location of Goldener Kegel",
     "map.text":
       "Loading the map transfers data (e.g. your IP address) to Google. More in our",
-    "map.privacy": "privacy policy (German)",
+    "map.privacy": "privacy policy",
     "map.load": "Load map",
     "map.open": "Open in Google Maps",
 
@@ -238,15 +239,15 @@ const base = {
 
     "cookie.text":
       "With your consent we use Google Analytics to understand how our website is used. Cookies are set and data (e.g. your IP address) is transferred to Google, possibly also to the USA. You can change your decision at any time via “Cookie settings” at the bottom of the page.",
-    "cookie.privacy": "Privacy policy (German)",
+    "cookie.privacy": "Privacy policy",
     "cookie.accept": "Accept",
     "cookie.decline": "Decline",
   },
 };
 
 const translations = {
-  de: { ...base.de, ...booking.de },
-  en: { ...base.en, ...booking.en },
+  de: { ...base.de, ...booking.de, ...admin.de },
+  en: { ...base.en, ...booking.en, ...admin.en },
 };
 
 export default translations;

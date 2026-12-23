@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { LegalPage, Todo } from "./LegalPage";
 import { resetConsent } from "../../utils/consent";
+import { useLanguage } from "../../i18n/useLanguage";
 
 const linkButton = {
   background: "none",
@@ -13,7 +14,7 @@ const linkButton = {
   cursor: "pointer",
 };
 
-const Datenschutz = () => (
+const DatenschutzDe = () => (
   <LegalPage title="Datenschutzerklärung">
     <h2>1. Verantwortlicher</h2>
     <p>
@@ -137,10 +138,10 @@ const Datenschutz = () => (
 
     <h2>8. Lokale Speicherung im Browser</h2>
     <p>
-      Wir speichern die gewählte Darstellungsvariante der Website (Farbschema)
-      im lokalen Speicher Ihres Browsers (<code>localStorage</code>). Diese
-      Information verlässt Ihr Gerät nicht und wird nicht an uns oder Dritte
-      übertragen (§ 25 Abs. 2 Nr. 2 TDDDG).
+      Wir speichern die von Ihnen gewählte Sprache der Website (Deutsch/Englisch)
+      im lokalen Speicher Ihres Browsers (<code>localStorage</code>, Schlüssel{" "}
+      <code>gk-lang</code>). Diese Information verlässt Ihr Gerät nicht und wird
+      nicht an uns oder Dritte übertragen (§ 25 Abs. 2 Nr. 2 TDDDG).
     </p>
 
     <h2>9. Ihre Rechte</h2>
@@ -179,5 +180,167 @@ const Datenschutz = () => (
     </p>
   </LegalPage>
 );
+
+const DatenschutzEn = () => (
+  <LegalPage title="Privacy policy">
+    <h2>1. Controller</h2>
+    <p>
+      The controller responsible for data processing on this website is:
+      <br />
+      Aggelos Roumpas
+      <br />
+      Goldener Kegel, Balthasarstraße 53, 50670 Cologne, Germany
+      <br />
+      Phone: 0221 16943399 · E-mail: goldenerkegel@gmail.com
+    </p>
+    <p>
+      Further details can be found in the <Link to="/impressum">legal notice (Impressum)</Link>.
+    </p>
+
+    <h2>2. Hosting and server log files</h2>
+    <p>
+      This website is hosted by Railway Corporation (USA). When you visit the
+      website, technical data transmitted by your browser is processed
+      automatically: IP address, date and time of access, page requested,
+      referrer URL, and browser and operating system information. This is
+      necessary to deliver the website and to keep it secure. The legal basis is
+      Art. 6(1)(f) GDPR (legitimate interest in stable and secure operation).
+    </p>
+    <p>
+      Data may be transferred to the USA in this process. The transfer is based
+      on{" "}
+      <Todo>
+        check in the Railway account: concluded data processing agreement (DPA)
+        with EU Standard Contractual Clauses or certification under the EU-US
+        Data Privacy Framework
+      </Todo>
+      .
+    </p>
+
+    <h2>3. Fonts</h2>
+    <p>
+      All fonts are loaded directly from our own server. No connection to
+      third-party servers (e.g. Google Fonts) is established.
+    </p>
+
+    <h2>4. Cookies and consent</h2>
+    <p>
+      On your first visit we ask whether you agree to the use of Google
+      Analytics. We store your decision (“accepted” or “declined”) in the cookie{" "}
+      <code>goldenerKegelCookieConsent</code> for 150 days so that we do not have
+      to ask you again on every visit. This cookie is technically necessary
+      (§ 25(2) no. 2 TDDDG; Art. 6(1)(c) GDPR in conjunction with Art. 7(1)
+      GDPR).
+    </p>
+    <p>
+      You can withdraw your consent or change your choice at any time with effect
+      for the future:{" "}
+      <button type="button" onClick={resetConsent} style={linkButton}>
+        open cookie settings
+      </button>
+      . This is also possible via the “Cookie settings” link at the bottom of
+      every page.
+    </p>
+
+    <h2>5. Google Analytics</h2>
+    <p>
+      Only if you have given your consent do we use Google Analytics 4, a web
+      analytics service of Google Ireland Limited, Gordon House, Barrow Street,
+      Dublin 4, Ireland (“Google”). Google Analytics helps us understand how
+      visitors use our website (e.g. pages viewed, time spent, device and
+      browser type, approximate location) so that we can improve our offering.
+    </p>
+    <p>
+      For this purpose cookies (<code>_ga</code>, <code>_ga_*</code>) are stored
+      on your device, valid for up to 2 years. Your IP address is not stored by
+      Google Analytics 4. The data collected is deleted after{" "}
+      <Todo>retention period from Google Analytics: Admin → Data collection and modification → Data retention (2 or 14 months)</Todo>.
+    </p>
+    <p>
+      The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG). Data
+      may be transferred to Google LLC in the USA. Google LLC is certified under
+      the EU-US Data Privacy Framework, for which an adequacy decision of the
+      European Commission exists. More information:{" "}
+      <a
+        href="https://policies.google.com/privacy?hl=en"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Google’s privacy policy
+      </a>
+      .
+    </p>
+
+    <h2>6. Google Maps</h2>
+    <p>
+      On our website you can display a map from Google Maps (Google Ireland
+      Limited, see above). The map is only loaded once you click “Load map”.
+      Only then is data such as your IP address transmitted to Google, possibly
+      also to Google LLC in the USA (certified under the EU-US Data Privacy
+      Framework). Google may set cookies in the process. The legal basis is your
+      consent by clicking (Art. 6(1)(a) GDPR, § 25(1) TDDDG).
+    </p>
+
+    <h2>7. Contact by e-mail or phone</h2>
+    <p>
+      If you contact us by e-mail or phone, e.g. for a reservation, we process
+      your details (name, contact data, content of the enquiry) to handle your
+      request. The legal basis is Art. 6(1)(b) GDPR if the enquiry concerns a
+      contract or reservation, otherwise Art. 6(1)(f) GDPR (legitimate interest
+      in answering enquiries). We delete the data as soon as it is no longer
+      needed, unless statutory retention obligations apply.
+    </p>
+    <p>
+      For e-mails we use the Gmail service of Google Ireland Limited. Data may
+      also be transferred to Google LLC in the USA (certified under the EU-US
+      Data Privacy Framework).
+    </p>
+
+    <h2>8. Local storage in your browser</h2>
+    <p>
+      We store the language you have chosen for the website (German/English) in
+      your browser’s local storage (<code>localStorage</code>, key{" "}
+      <code>gk-lang</code>). This information does not leave your device and is
+      not transmitted to us or to third parties (§ 25(2) no. 2 TDDDG).
+    </p>
+
+    <h2>9. Your rights</h2>
+    <p>You have the right to:</p>
+    <ul>
+      <li>access to your stored data (Art. 15 GDPR)</li>
+      <li>rectification of inaccurate data (Art. 16 GDPR)</li>
+      <li>erasure (Art. 17 GDPR)</li>
+      <li>restriction of processing (Art. 18 GDPR)</li>
+      <li>data portability (Art. 20 GDPR)</li>
+      <li>
+        object to processing based on Art. 6(1)(f) GDPR (Art. 21 GDPR)
+      </li>
+      <li>
+        withdraw a given consent with effect for the future (Art. 7(3) GDPR)
+      </li>
+    </ul>
+    <p>
+      Simply contact us using the details above. You also have the right to lodge
+      a complaint with a data protection supervisory authority (Art. 77 GDPR).
+      The authority responsible for us is the State Commissioner for Data
+      Protection and Freedom of Information of North Rhine-Westphalia (LDI NRW).
+    </p>
+
+    <h2>10. Obligation to provide data, automated decisions</h2>
+    <p>
+      You are not obliged to provide us with personal data. No automated
+      decision-making, including profiling, takes place.
+    </p>
+
+    <p>
+      <em>Last updated: November 2026</em>
+    </p>
+  </LegalPage>
+);
+
+const Datenschutz = () => {
+  const { lang } = useLanguage();
+  return lang === "en" ? <DatenschutzEn /> : <DatenschutzDe />;
+};
 
 export default Datenschutz;

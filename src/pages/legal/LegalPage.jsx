@@ -16,10 +16,10 @@ export const LegalPage = ({ title, children }) => {
         <title>{`${title} – Goldener Kegel`}</title>
         <meta name="robots" content="noindex, follow" />
       </Helmet>
-      <main className={styles.page} lang="de">
+      <main className={styles.page} lang={lang}>
         {lang === "en" && (
-          <p className={styles.langNote} lang="en">
-            Note: this legal page is only available in German. The German text is
+          <p className={styles.langNote}>
+            Note: this English text is a courtesy translation. The German text is
             the legally binding version.
           </p>
         )}
@@ -31,6 +31,11 @@ export const LegalPage = ({ title, children }) => {
 };
 
 // Highlighted placeholder for information that still has to be filled in.
-export const Todo = ({ children }) => (
-  <mark className={styles.todo}>[BITTE ERGÄNZEN: {children}]</mark>
-);
+export const Todo = ({ children }) => {
+  const { lang } = useLanguage();
+  return (
+    <mark className={styles.todo}>
+      [{lang === "en" ? "TO BE COMPLETED" : "BITTE ERGÄNZEN"}: {children}]
+    </mark>
+  );
+};

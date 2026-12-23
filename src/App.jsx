@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Routes, Route, Link } from "react-router-dom";
+import { Routes, Route, Link, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import Home from "./pages/Home";
 import TopBar from "./components/TopBar/TopBar";
@@ -29,11 +29,23 @@ const buttonBase = {
 
 const App = () => {
   const { t } = useLanguage();
+  const { pathname } = useLocation();
+  // The owner's admin dashboard is a standalone app screen: no top bar, header, footer,
+  // cookie banner or analytics.
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
 
   // Returning visitors who already consented: load Analytics again.
   useEffect(() => {
-    if (hasAnalyticsConsent()) loadGoogleAnalytics();
-  }, []);
+    if (!isAdmin && hasAnalyticsConsent()) loadGoogleAnalytics();
+  }, [isAdmin]);
+
+  if (isAdmin) {
+    return (
+      <Routes>
+        <Route path="*" element={<AdminPage />} />
+      </Routes>
+    );
+  }
 
   return (
     <>
@@ -46,7 +58,6 @@ const App = () => {
         {/* Always registered; each page shows "not available" unless its feature flag is on */}
         <Route path="/buchen" element={<BookingPage />} />
         <Route path="/buchen/danke" element={<BookingDone />} />
-        <Route path="/admin" element={<AdminPage />} />
       </Routes>
       <Footer />
 

@@ -322,6 +322,14 @@
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 0.75rem;
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr 1fr;
+
+    > label:first-child {
+      grid-column: 1 / -1;
+    }
+  }
 }
 
 .row2 {
@@ -466,5 +474,414 @@
 
   .time {
     font-size: 0.78rem;
+  }
+}
+
+/* ---------- dashboard ---------- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem max(1rem, env(safe-area-inset-right)) 0.75rem max(1rem, env(safe-area-inset-left));
+  background: rgba(27, 18, 16, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+
+  h1 {
+    font-size: clamp(1.15rem, 3vw, 1.6rem);
+    color: var(--cream);
+  }
+}
+
+.page {
+  padding-top: 0;
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+
+.header + :global(.container) {
+  padding-top: 1.25rem;
+}
+
+.header .topActions {
+  gap: 0.4rem;
+
+  :global(.btn) {
+    min-height: 40px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+  }
+}
+
+.iconBtn {
+  min-width: 40px;
+  padding-inline: 0.7rem !important;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+
+  @media (max-width: 760px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.stat {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+
+  span {
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  strong {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--cream);
+  }
+
+  small {
+    color: var(--muted);
+  }
+
+  &:hover {
+    border-color: var(--gold);
+  }
+}
+
+.statWarn strong {
+  color: var(--amber);
+}
+
+.statAlert {
+  border-color: #ff9d8f;
+
+  strong {
+    color: #ffb3a8;
+  }
+}
+
+.next {
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+
+  button {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--cream);
+    font: inherit;
+    text-align: left;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+.monthLabel {
+  min-width: 11rem;
+  text-align: center;
+  font-family: var(--font-heading);
+  color: var(--cream);
+  text-transform: capitalize;
+}
+
+.month {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.dayCell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 112px;
+  min-width: 0;
+  padding: 0.45rem 0.5rem 0.55rem;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+
+  &:hover {
+    border-color: var(--gold);
+  }
+}
+
+.outside {
+  opacity: 0.4;
+}
+
+.today {
+  border-color: var(--amber);
+
+  .dayNum {
+    color: var(--ink);
+    background: var(--amber);
+  }
+}
+
+.selected {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.dayNum {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.3rem;
+  min-width: 1.7rem;
+  height: 1.7rem;
+  padding-inline: 0.4rem;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--cream);
+}
+
+.attnDot,
+.pendingDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.attnDot {
+  background: #ff7a66;
+}
+
+.pendingDot {
+  margin-left: 0.25rem;
+  background: var(--amber);
+}
+
+.dayCount {
+  display: none;
+  align-items: center;
+  align-self: flex-start;
+  min-width: 1.4rem;
+  justify-content: center;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 183, 3, 0.18);
+  color: var(--amber);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.dayLines {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.dayLine {
+  overflow: hidden;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: rgba(255, 183, 3, 0.16);
+  color: var(--cream);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  b {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.linePending {
+  background: transparent;
+  border: 1px dashed var(--muted);
+}
+
+.lineBlock {
+  background: rgba(140, 140, 140, 0.25);
+}
+
+.dayMore {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.loadBar {
+  display: block;
+  height: 4px;
+  margin-top: auto;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+
+  i {
+    display: block;
+    height: 100%;
+    background: var(--gold);
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+
+  i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 0.35rem;
+    border-radius: 3px;
+    vertical-align: -1px;
+  }
+}
+
+.lgConfirmed {
+  background: rgba(255, 183, 3, 0.45);
+}
+
+.lgPending {
+  border: 1px dashed var(--muted);
+}
+
+.lgBlock {
+  background: rgba(140, 140, 140, 0.5);
+}
+
+.install {
+  margin-bottom: 1rem;
+
+  > button {
+    padding: 0.55rem 1.1rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    color: var(--cream);
+    cursor: pointer;
+  }
+
+  p {
+    margin-top: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-size: 0.9rem;
+
+    button {
+      margin-left: 0.4rem;
+      background: none;
+      border: 0;
+      color: var(--cream);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  }
+}
+
+.loginLogo {
+  justify-self: center;
+  border-radius: 20px;
+}
+
+.loginLang {
+  justify-self: center;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* phones: compact calendar - day number + count badge + load bar, the list of names is shown in the day view */
+@media (max-width: 760px) {
+  .tabs button {
+    flex: 1;
+    padding-inline: 0.4rem;
+  }
+
+  .dayCell {
+    min-height: 64px;
+    padding: 0.3rem;
+    align-items: center;
+  }
+
+  .dayLines {
+    display: none;
+  }
+
+  .dayCount {
+    display: inline-flex;
+    align-self: center;
+  }
+
+  .dayNum {
+    align-self: center;
+  }
+
+  .loadBar {
+    width: 80%;
+  }
+
+  .weekdays {
+    font-size: 0.68rem;
+    letter-spacing: 0;
+  }
+
+  .monthLabel {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  /* the two-row header would eat too much of a phone screen */
+  .header {
+    position: static;
   }
 }
