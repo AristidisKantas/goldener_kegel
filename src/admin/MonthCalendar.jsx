@@ -55,7 +55,7 @@ const MonthCalendar = ({ cursor, today, selected, bookings, onSelectDay }) => {
               })}${list.length ? ` – ${t("admin.stat.bookings", { n: list.length })}` : ""}`}
             >
               <span className={styles.dayNum}>
-                {Number(day.slice(8, 10))}
+                <b>{Number(day.slice(8, 10))}</b>
                 {attention && <i className={styles.attnDot} aria-hidden="true" />}
               </span>
 

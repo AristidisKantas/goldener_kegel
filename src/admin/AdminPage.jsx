@@ -228,12 +228,13 @@ const AdminPage = () => {
     <main className={styles.page}>
       {head}
       <header className={styles.header}>
+        <div className={styles.headerInner}>
         <h1>{t("admin.title")}</h1>
         <div className={styles.topActions}>
-          <button type="button" className="btn btnPrimary" onClick={() => openNew({ date })}>
+          <button type="button" className={`btn btnPrimary ${styles.actionMain}`} onClick={() => openNew({ date })}>
             + {t("admin.new")}
           </button>
-          <button type="button" className="btn btnGhost" onClick={() => openNew({ date, kind: "block" })}>
+          <button type="button" className={`btn btnGhost ${styles.actionMain}`} onClick={() => openNew({ date, kind: "block" })}>
             {t("admin.block")}
           </button>
           <button
@@ -255,13 +256,14 @@ const AdminPage = () => {
           >
             {lang === "de" ? "EN" : "DE"}
           </button>
-          <button type="button" className="btn btnGhost" onClick={logout}>
+          <button type="button" className={`btn btnGhost ${styles.actionLogout}`} onClick={logout}>
             {t("admin.logout")}
           </button>
         </div>
+        </div>
       </header>
 
-      <div className="container">
+      <div className={styles.body}>
         <InstallHint />
         {error && <p className={styles.errorBox}>{error}</p>}
 
@@ -441,11 +443,11 @@ const AdminPage = () => {
                       <td>
                         {b.startsAt.slice(8, 10)}.{b.startsAt.slice(5, 7)}. {b.startsAt.slice(11, 16)}–{b.endsAt.slice(11, 16)}
                       </td>
-                      <td>{b.lanes.join("+")}</td>
+                      <td data-label={t("admin.col.lane")}>{b.lanes.join("+")}</td>
                       <td>{b.kind === "block" ? `⛔ ${b.name}` : b.name}</td>
                       <td>{b.phone}</td>
-                      <td>{b.partySize ?? ""}</td>
-                      <td>{statusLabel(b)}</td>
+                      <td data-label={t("admin.col.people")}>{b.partySize ?? ""}</td>
+                      <td>{b.kind === "block" ? "" : statusLabel(b)}</td>
                       <td>
                         {b.kind === "block"
                           ? ""
