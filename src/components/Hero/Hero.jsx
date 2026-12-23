@@ -1,15 +1,9 @@
 import React from "react";
 import styles from "./Hero.module.scss";
-import { Helmet } from "react-helmet-async";
 
 const Hero = () => {
   return (
     <>
-      <Helmet>
-        <title>Goldenen Kegel</title>
-        <meta name="description" content="Willkommen beim Goldenen Kegel!" />
-      </Helmet>
-
       <section className={styles.hero}>
         <div className={styles.overlay} />
         <div className={styles.content}>

@@ -19,20 +19,26 @@ const Navbar = () => {
   return (
     <header className={styles.navbar}>
       <div className={styles.logo}>
-        <a href="/">
+        <Link to="/">
           <img
             src="/assets/logo/gold_trans.png"
-            alt="Logo"
+            alt="Goldener Kegel Logo"
             className={styles.logoIcon}
           />
           <span className={styles.logoText}>Goldener Kegel</span>
-        </a>
+        </Link>
       </div>
 
       {/* Hamburger icon for mobile */}
-      <div className={styles.hamburger} onClick={toggleMobileMenu}>
-        {isMobileMenuOpen ? <FiX /> : <FiMenu />}
-      </div>
+      <button
+        type="button"
+        className={styles.hamburger}
+        onClick={toggleMobileMenu}
+        aria-label={isMobileMenuOpen ? "Menü schließen" : "Menü öffnen"}
+        aria-expanded={isMobileMenuOpen}
+      >
+        {isMobileMenuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+      </button>
 
       {/* Navigation menu */}
       <nav

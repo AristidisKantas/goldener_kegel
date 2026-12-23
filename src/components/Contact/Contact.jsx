@@ -1,6 +1,5 @@
 import React from "react";
 import styles from "./Contact.module.scss";
-import { Helmet } from "react-helmet-async";
 import {
   FaEnvelope,
   FaPhone,
@@ -12,11 +11,6 @@ import MapEmbed from "../MapEmbed/MapEmbed";
 const Contact = () => {
   return (
     <>
-      <Helmet>
-        <title>Goldener Kegel</title>
-        <meta name="description" content="Get in touch with Goldener Kegel." />
-      </Helmet>
-
       <section className={styles.contactSection} id="contact">
         <h2>Kontaktieren Sie uns</h2>
 

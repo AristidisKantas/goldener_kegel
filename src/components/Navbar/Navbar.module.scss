@@ -79,6 +79,10 @@
   font-size: 1.8rem;
   cursor: pointer;
   color: var(--secondary-color);
+  background: none;
+  border: 0;
+  padding: 0;
+  line-height: 1;
 
   @media (max-width: 768px) {
     display: block;

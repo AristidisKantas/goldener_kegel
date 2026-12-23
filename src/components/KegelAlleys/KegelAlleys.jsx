@@ -2,19 +2,10 @@ import React from "react";
 import { Carousel } from "react-responsive-carousel";
 import "react-responsive-carousel/lib/styles/carousel.min.css"; // Import carousel styles
 import styles from "./KegelAlleys.module.scss";
-import { Helmet } from "react-helmet-async";
 
 const KegelAlleys = () => {
   return (
     <>
-      <Helmet>
-        <title>Goldenen Kegel</title>
-        <meta
-          name="description"
-          content="Entdecke unsere stilvollen Kegelbahnen im Goldenen Kegel - der perfekte Ort für Spaß, Spiel und Geselligkeit. Jetzt reservieren unter +49 123 456789!"
-        />
-      </Helmet>
-
       <section className={styles.kegelSection} id="kegel-alleys">
         <div className={styles.textContent}>
           <div className={styles.headingWithLogo}>

@@ -1,19 +1,18 @@
 import React from "react";
 import styles from "./AlternatingSections.module.scss";
-import { Helmet } from "react-helmet-async";
 
 const sections = [
   {
     title: "Live-Fußball & Genuss",
     text: "Live-Musik, die bewegt - Soul, Funk & Jazz-Abende Tauche ein in die Welt der Musik! Bei unseren Live-Events bringen talentierte Künstler die Bühne zum Leben. Von mitreißenden Soul-Klängen über groovige Funk-Beats bis hin zu entspannenden Jazz-Melodien - hier wird jeder Abend zu einem unvergesslichen Erlebnis.",
     image: "/assets/alternatingSections/image1.webp",
-    alt: "Live-Fußball & Genuss",
+    alt: "Fußballübertragung auf einem großen Fernseher in der Bar, daneben gerahmte Whisky- und Gin-Spiegel",
   },
   {
     title: "Mitten im Geschehen!",
     text: "Ergänzt wird das Erlebnis durch regelmäßige Live-Musik, die den Puls der Nacht einfängt. Ob nach Feierabend, zum Feiern oder einfach, um den Moment zu genießen - du bist hier genau richtig.",
     image: "/assets/alternatingSections/wide3.webp",
-    alt: "Live Musik in der Bar",
+    alt: "Gastraum mit Musik-Fotografien an der blauen Wand, Geige, altem Radio und Neon-Schriftzug",
   },
   // You can add more sections here
 ];
@@ -21,14 +20,6 @@ const sections = [
 const AlternatingSections = () => {
   return (
     <>
-      <Helmet>
-        <title>Goldener Kegel</title>
-        <meta
-          name="description"
-          content="Erfahre mehr über den Goldenen Kegel – deine gemütliche Bar mit Live Musik und einzigartigen Drinks."
-        />
-      </Helmet>
-
       <section className={styles.container}>
         {sections.map((section, index) => (
           <div
