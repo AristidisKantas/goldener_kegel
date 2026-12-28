@@ -32,7 +32,6 @@ const Navbar = () => {
             width="48"
             height="48"
           />
-          <span className={styles.logoText}>Goldener Kegel</span>
         </Link>
 
         <nav

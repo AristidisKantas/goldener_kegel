@@ -31,8 +31,6 @@ const base = {
     "hero.fact2": "Live-Musik",
     "hero.fact3": "Live-Fußball",
     "hero.menu": "Menu",
-
-    "alleys.logoAlt": "Goldener Kegel Logo",
     "alleys.heading": "Wo Spaß und Genuss aufeinandertreffen",
     "alleys.p1":
       "Unser Name ist Programm: Im Goldenen Kegel erwarten dich nicht nur erstklassige Getränke und eine entspannte Atmosphäre, sondern auch zwei Kegelbahnen, die für Spiel und Spaß sorgen.",
@@ -151,8 +149,6 @@ const base = {
     "hero.fact2": "Live music",
     "hero.fact3": "Live football",
     "hero.menu": "Menu",
-
-    "alleys.logoAlt": "Goldener Kegel logo",
     "alleys.heading": "Where fun and indulgence meet",
     "alleys.p1":
       "Our name says it all: at the Goldener Kegel you'll find not only first-class drinks and a relaxed atmosphere, but also two bowling alleys (Kegelbahnen) for games and fun.",

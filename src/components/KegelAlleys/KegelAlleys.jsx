@@ -13,12 +13,6 @@ const KegelAlleys = () => {
     <section className={`section ${styles.section}`} id="kegel-alleys">
       <div className={`container ${styles.grid}`}>
         <div className={styles.text}>
-          <img
-            src="/assets/logo/logo_dark.png"
-            alt={t("alleys.logoAlt")}
-            className={styles.logo}
-            loading="lazy"
-          />
           <h2>{t("alleys.heading")}</h2>
           <p>{t("alleys.p1")}</p>
           <p>{t("alleys.p2")}</p>

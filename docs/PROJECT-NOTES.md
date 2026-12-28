@@ -29,7 +29,7 @@ Last update: 2026-12-23 (state `master` = `staging` = `7f9fa73` + the docs commi
 - Workflow since 2026-12-23: changes go straight to `master`; `staging` is always kept equal.
 - Footer must keep "Made by papafiogos" (logo + link to papafiogos.gr).
 
-## Assumptions still to be confirmed with the bar owner (Aggelos Roumpas)
+## Assumptions still to be confirmed with the bar owner (Angelos Roubas)
 
 1. 90 € deposit is **per reservation**, not per lane (`DEPOSIT_CENTS`).
 2. Max party size 30 (`MAX_PARTY_SIZE`, `shared/booking-rules.js`); the admin allows up to 200.

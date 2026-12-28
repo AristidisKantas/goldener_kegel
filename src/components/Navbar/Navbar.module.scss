@@ -29,18 +29,6 @@
   width: auto;
 }
 
-.logoText {
-  font-family: var(--font-script);
-  font-size: 1.9rem;
-  line-height: 1;
-  color: var(--cream);
-  white-space: nowrap;
-
-  @media (max-width: 380px) {
-    display: none;
-  }
-}
-
 .nav {
   display: flex;
   align-items: center;

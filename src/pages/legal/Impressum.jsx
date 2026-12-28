@@ -8,7 +8,7 @@ const ImpressumDe = () => (
     <p>
       Goldener Kegel
       <br />
-      Inhaber: Aggelos Roumpas
+      Inhaber: Angelos Roubas
       <br />
       Balthasarstraße 53
       <br />
@@ -37,7 +37,7 @@ const ImpressumDe = () => (
 
     <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
     <p>
-      Aggelos Roumpas
+      Angelos Roubas
       <br />
       Balthasarstraße 53, 50670 Köln
     </p>
@@ -56,7 +56,7 @@ const ImpressumEn = () => (
     <p>
       Goldener Kegel
       <br />
-      Owner: Aggelos Roumpas
+      Owner: Angelos Roubas
       <br />
       Balthasarstraße 53
       <br />
@@ -85,7 +85,7 @@ const ImpressumEn = () => (
 
     <h2>Responsible for content pursuant to § 18 (2) MStV</h2>
     <p>
-      Aggelos Roumpas
+      Angelos Roubas
       <br />
       Balthasarstraße 53, 50670 Cologne
     </p>

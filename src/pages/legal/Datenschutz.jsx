@@ -20,7 +20,7 @@ const DatenschutzDe = () => (
     <p>
       Verantwortlich für die Datenverarbeitung auf dieser Website ist:
       <br />
-      Aggelos Roumpas
+      Angelos Roubas
       <br />
       Goldener Kegel, Balthasarstraße 53, 50670 Köln
       <br />
@@ -187,7 +187,7 @@ const DatenschutzEn = () => (
     <p>
       The controller responsible for data processing on this website is:
       <br />
-      Aggelos Roumpas
+      Angelos Roubas
       <br />
       Goldener Kegel, Balthasarstraße 53, 50670 Cologne, Germany
       <br />
