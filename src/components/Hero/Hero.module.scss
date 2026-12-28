@@ -16,11 +16,11 @@
   background:
     linear-gradient(
       90deg,
-      rgba(27, 18, 16, 0.92) 0%,
-      rgba(27, 18, 16, 0.65) 45%,
-      rgba(27, 18, 16, 0.2) 100%
+      rgba(38, 27, 21, 0.92) 0%,
+      rgba(38, 27, 21, 0.65) 45%,
+      rgba(38, 27, 21, 0.2) 100%
     ),
-    linear-gradient(to top, var(--bg) 2%, rgba(27, 18, 16, 0) 40%),
+    linear-gradient(to top, var(--bg) 2%, rgba(38, 27, 21, 0) 40%),
     url("/assets/hero/hero.webp") center / cover no-repeat;
 }
 
@@ -84,8 +84,8 @@
     background:
       linear-gradient(
         to bottom,
-        rgba(27, 18, 16, 0.55) 0%,
-        rgba(27, 18, 16, 0.85) 60%,
+        rgba(38, 27, 21, 0.55) 0%,
+        rgba(38, 27, 21, 0.85) 60%,
         var(--bg) 100%
       ),
       url("/assets/hero/hero.webp") center / cover no-repeat;

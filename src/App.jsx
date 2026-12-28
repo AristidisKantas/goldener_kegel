@@ -69,7 +69,7 @@ const App = () => {
         flipButtons
         cookieName={CONSENT_COOKIE}
         style={{
-          background: "#261a17",
+          background: "#302420",
           color: "#f6ecd6",
           border: "1px solid rgba(243,219,159,.2)",
           borderRadius: "16px",
@@ -83,7 +83,7 @@ const App = () => {
           alignItems: "center",
         }}
         contentStyle={{ flex: "1 1 320px", margin: "12px 16px" }}
-        buttonStyle={{ ...buttonBase, background: "#ffb703", color: "#1b1210" }}
+        buttonStyle={{ ...buttonBase, background: "#ffb703", color: "#261b15" }}
         declineButtonStyle={{
           ...buttonBase,
           background: "transparent",
