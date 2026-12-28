@@ -28,6 +28,8 @@ Last update: 2026-12-23 (state `master` = `staging` = `7f9fa73` + the docs commi
 - English must translate **the whole site** incl. `/admin` and legal pages.
 - Workflow since 2026-12-23: changes go straight to `master`; `staging` is always kept equal.
 - Footer must keep "Made by papafiogos" (logo + link to papafiogos.gr).
+- Brand colours (owner, 2026-12-28): brown `#261b15`, beige `#f3db9f`. Beige already = `--cream` in `src/styles/global.scss`; page bg `--bg` is still `#1b1210` (darker than brand brown) – not changed yet, awaiting owner decision.
+- Owner name is **Angelos Roubas** (2026-12-28); the lawyer will send the correct Impressum later, so the `[BITTE ERGÄNZEN]` placeholders stay until then. No wordmark text next to the navbar logo / in the alleys section (logo only).
 
 ## Assumptions still to be confirmed with the bar owner (Angelos Roubas)
 
